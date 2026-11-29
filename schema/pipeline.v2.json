@@ -294,6 +294,10 @@
           },
           "additionalProperties": {}
         },
+        "uses": {
+          "description": "the workers the step names; only with run",
+          "$ref": "#/$defs/Uses"
+        },
         "timeout": {
           "description": "each attempt's deadline, or, without run, the visit's",
           "type": "string",
@@ -349,6 +353,43 @@
         }
       },
       "additionalProperties": false
+    },
+    "Uses": {
+      "type": "object",
+      "properties": {
+        "skills": {
+          "description": "skills, each `name` or `plugin:skill`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "agents": {
+          "description": "agents, each `name` or `plugin:agent`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "plugins": {
+          "description": "plugins, each `name@marketplace`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "the workers the step names, which fab0 treats as opaque names"
     },
     "Target": {
       "anyOf": [
