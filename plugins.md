@@ -13,8 +13,8 @@ fab0 keeps no list of plugins. Nothing in fab0 registers, approves or loads your
 Only fab0's public contract, which changes only with a version:
 
 - **The tools and their schemas,** published as `schema/tools/*.json` and answered by `tools/list`: their names, inputs and answers.
-- **The JSON Schemas** at `https://schema.fab0.dev/`: the pipeline (`pipeline.v2.json`) and the envelope (`envelope.v5.json`).
-- **The envelope `fab0: 5`,** what an executor reads with `get_step`.
+- **The JSON Schemas** at `https://schema.fab0.dev/`: the pipeline (`pipeline.v2.json`) and the envelope (`envelope.v6.json`).
+- **The envelope `fab0: 6`,** what an executor reads with `get_step`.
 
 Everything else may change without notice: the text of a tool's description, the server's instructions, what a `guide` topic says, the shape of a log line, and how fab0 stores a run.
 
@@ -37,7 +37,7 @@ What v4 changed from v3:
 - **The resource `fab0://pipelines/{tenant}/{name}` is listed** by `resources/list`, each active pipeline with its version and source.
 - **`whoami`** answers each tenant's `app`, whether the fab0 GitHub App is installed on it, and always answers `accounts`.
 - **The store warning `github-without-app`:** a pipeline waits on a `github.` signal in a tenant that has neither the App nor a `github` source, which receives none.
-- **The envelope became `fab0: 4`,** otherwise as v3's; it is `fab0: 5` now.
+- **The envelope became `fab0: 4`,** otherwise as v3's; it is `fab0: 6` now, v5's with the state's `uses`, the executor's name, the pipeline's `description` and the parent run's pipeline name.
 - **Two widenings made within v3** are part of it too: `get_record`'s actor may be a source's (`ext.<source>`) or a workflow's, and the warning `ext-unchecked`.
 
 ## 3. Calling fab0
@@ -71,4 +71,4 @@ An agent that works pipeline steps needs no plugin. fab0 fires it with a step id
 
 ## 6. An example
 
-`fab0-setup`, in [`fabtend/claude-plugin`](https://github.com/fabtend/claude-plugin), is fabtend's own. It depends on `fab0`, reads the pipeline format, the validation codes and the recipes from `guide` and keeps no copy of them, calls `whoami`, `validate_pipeline`, `put_pipeline` and `remove_pipeline`, commits each pipeline's file through a pull request, puts each pipelines file itself after a merge, retires with the person's yes the pipelines no file holds any more, which it finds from the merge's diff and the listed `fab0://pipelines/` resources, ships a script that prepares a GitHub account, and has its own version and release. Its 4.0.0 needs contract v5, for `guide`; its 3.0.0 needed contract v4.
+`fab0-setup`, in [`fabtend/claude-plugin`](https://github.com/fabtend/claude-plugin), is fabtend's own. It depends on `fab0`, reads the pipeline format, the validation codes and the recipes from `guide` and keeps no copy of them, calls `whoami`, `validate_pipeline`, `put_pipeline` and `remove_pipeline`, commits each pipeline's file through a pull request, puts each pipelines file itself after a merge, retires with the person's yes the pipelines no file holds any more, which it finds from the merge's diff and the listed `fab0://pipelines/` resources, ships a script that prepares a GitHub account, and has its own version and release. Its 5.0.0 needs contract v6, for `uses` and the catalog; its 4.0.0 needed contract v5, for `guide`, and its 3.0.0 contract v4.

@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schema.fab0.dev/envelope.v5.json",
+  "$id": "https://schema.fab0.dev/envelope.v6.json",
   "type": "object",
   "properties": {
     "fab0": {
       "type": "number",
-      "const": 5
+      "const": 6
     },
     "run": {
       "type": "object",
@@ -16,6 +16,17 @@
         },
         "pipeline": {
           "type": "string"
+        },
+        "description": {
+          "description": "the pipeline's `description`, or null when it has none or the run was started before v6",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "version": {
           "type": "string",
@@ -42,6 +53,17 @@
             }
           ]
         },
+        "parentPipeline": {
+          "description": "the parent run's pipeline, or null for a root and a child started before v6",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "depth": {
           "type": "integer",
           "minimum": 0,
@@ -51,12 +73,25 @@
       "required": [
         "id",
         "pipeline",
+        "description",
         "version",
         "subject",
         "parent",
+        "parentPipeline",
         "depth"
       ],
       "additionalProperties": false
+    },
+    "executor": {
+      "description": "the name of the executor that works the step, or null when the run's RunDO is of before v6",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "state": {
       "type": "object",
@@ -131,6 +166,10 @@
         "deadline"
       ],
       "additionalProperties": false
+    },
+    "uses": {
+      "description": "the workers the state names, to load before working the step; absent when it names none (ADR 0061)",
+      "$ref": "#/$defs/Uses"
     },
     "with": {
       "description": "the state's `with`",
@@ -223,6 +262,7 @@
   "required": [
     "fab0",
     "run",
+    "executor",
     "state",
     "attempt",
     "with",
@@ -270,6 +310,43 @@
           }
         }
       ]
+    },
+    "Uses": {
+      "type": "object",
+      "properties": {
+        "skills": {
+          "description": "skills, each `name` or `plugin:skill`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "agents": {
+          "description": "agents, each `name` or `plugin:agent`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "plugins": {
+          "description": "plugins, each `name@marketplace`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "the workers the step names, which fab0 treats as opaque names"
     },
     "Rights": {
       "type": "string",

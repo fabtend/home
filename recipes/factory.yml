@@ -1,0 +1,71 @@
+version: 2
+name: factory
+description: A factory's line, two stages run as children with a person's gate between them.
+people: { owners: [your-login] }
+executors:
+  dispatcher: { type: manual, by: [your-login] }
+start: [{ on: api }]
+limits: { children: 10, depth: 1 }
+states:
+  plan:
+    run: dispatcher
+    uses: { skills: [start-stage] }
+    children: { pipeline: factory-plan }
+    timeout: 7d
+    on: { children.done: gate, failed: abandoned, timeout: abandoned }
+  gate:
+    timeout: 7d
+    on:
+      approve: { to: build, by: [owners] }
+      changes: { to: plan, by: [owners] }
+      reject: { to: abandoned, by: [owners] }
+      timeout: abandoned
+  build:
+    run: dispatcher
+    uses: { skills: [start-stage] }
+    children: { pipeline: factory-build }
+    timeout: 7d
+    on:
+      children.done:
+        - { where: { succeeded: 1, failed: 0, cancelled: 0 }, to: done }
+        - { to: abandoned }
+      failed: abandoned
+      timeout: abandoned
+  done: { end: succeeded }
+  abandoned: { end: failed }
+---
+version: 2
+name: factory-plan
+description: The factory's first stage, a plan written, then reviewed.
+executors:
+  planner: { type: manual, by: [your-login] }
+  reviewer: { type: manual, by: [your-login] }
+states:
+  plan:
+    run: planner
+    uses: { skills: [plan-feature] }
+    on: { done: review, failed: failed }
+  review:
+    run: reviewer
+    uses: { agents: [reviewer] }
+    on: { done: done, failed: failed }
+  done: { end: succeeded }
+  failed: { end: failed }
+---
+version: 2
+name: factory-build
+description: The factory's second stage, the plan built, then checked.
+executors:
+  builder: { type: manual, by: [your-login] }
+  reviewer: { type: manual, by: [your-login] }
+states:
+  build:
+    run: builder
+    uses: { skills: [implement] }
+    on: { done: check, failed: failed }
+  check:
+    run: reviewer
+    uses: { agents: [reviewer] }
+    on: { done: done, failed: failed }
+  done: { end: succeeded }
+  failed: { end: failed }
