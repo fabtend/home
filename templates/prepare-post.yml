@@ -1,0 +1,91 @@
+version: 3
+name: prepare-post
+title: Prepare a social post
+description: |
+  Turns one idea from the inbox into a finished post: a text for X, a text
+  for LinkedIn, an infographic, and your approval. It ends when the post is
+  queued for publishing at the time you gave.
+notes: |
+  Use this line for posts with one image. Add ideas to the inbox; each
+  working morning one is started. Publishing is a separate line,
+  publish-post, which this line starts with the approved files, so a week
+  of posts can be prepared in one sitting. Every stage works on one
+  machine, in the posts folder; the idea, the texts and the image are on
+  the project's Shelf too, so you can open them from anywhere. If a stage fails or nobody decides in
+  time, the job stops in "Needs attention" and nothing is published.
+start:
+  - { on: inbox, note: "Start an idea from the inbox by hand, whenever you like." }
+  - {
+      on: schedule,
+      every: weekday,
+      at: "08:00",
+      timezone: UTC,
+      take: inbox,
+      note: "One idea from the inbox is started each working morning.",
+    }
+executors:
+  writer: { type: queue, runs: local, machine: my-mac, title: Writer on my-mac }
+  designer: { type: queue, runs: local, machine: my-mac, title: Designer on my-mac }
+limits: { visits: 5 }
+states:
+  write:
+    title: Write the text
+    about: The writer turns the idea, the inbox item's note handed as the file idea, into post text, one version per channel. Every round takes the idea again; a new round, after changes or a retry, brings your comment with it.
+    run: writer
+    takes: [input.idea]
+    makes:
+      text_x: { kind: text/markdown, store: posts, copy: shelf, title: Text for X }
+      text_linkedin: { kind: text/markdown, store: posts, copy: shelf, title: Text for LinkedIn }
+    retries: 1
+    on:
+      done: { to: illustrate, note: The texts are saved. The designer gets the LinkedIn text. }
+      failed: { to: stuck, note: No attempt produced a text. The job waits for you. Nothing is published. }
+  illustrate:
+    title: Make the infographic
+    about: The designer makes one image for the LinkedIn text.
+    run: designer
+    takes: [write.text_linkedin]
+    makes:
+      image: { kind: image/png, store: shelf, copy: posts, title: Infographic }
+    on:
+      done: { to: approve, note: The image is saved. You are asked to approve. }
+      failed: { to: stuck, note: No image was made. The texts are kept. }
+  approve:
+    title: Your approval
+    about: Open the two texts and the image in the posts folder or on the Shelf, then approve the post with the time to publish it, within a week, as the field publish_at, a date and time with seconds and its offset, such as 2026-12-14T09:00:00+02:00. Or ask for changes, with your comment as the field comment.
+    takes: [write.text_x, write.text_linkedin, illustrate.image]
+    timeout: 3d
+    on:
+      approve:
+        {
+          to: queued,
+          by: [owner],
+          approves: true,
+          note: "The post is approved, its texts and image with it. It is queued for publishing at the time you gave, publish_at.",
+        }
+      changes:
+        {
+          to: write,
+          by: [owner],
+          note: "Your comment goes back to the writer, who starts a new round from it and the idea.",
+        }
+      timeout: { to: stuck, note: "Nobody decided in time. The post is held, not published." }
+  queued:
+    title: Queue for publishing
+    about: Starts a publish-post job with the approved LinkedIn text and image, which waits for the time you gave.
+    starts:
+      pipeline: publish-post
+      takes: [write.text_linkedin, illustrate.image]
+      input: { publish_at: { ref: approve.publish_at } }
+    on:
+      done: { to: prepared, note: "The publishing job is started. It waits for the post's time." }
+      failed: { to: stuck, note: "The publishing job couldn't be started. The files are kept. Nothing is published." }
+  stuck:
+    title: Needs attention
+    timeout: 7d
+    on:
+      retry: { to: write, by: [owner], note: "The writer starts a new round from the idea, with your comment." }
+      abandon: { to: dropped, by: [owner], note: Ends the job. Files stay where they are. }
+      timeout: { to: dropped, note: "Nobody decided in seven days. The job ends, and the files stay where they are." }
+  prepared: { end: succeeded, title: Queued for publishing }
+  dropped: { end: failed, title: Dropped, about: Ended without publishing. }

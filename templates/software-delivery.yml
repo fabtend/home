@@ -1,0 +1,91 @@
+version: 3
+name: software-delivery
+title: Deliver a software change
+description: |
+  Turns one task into a reviewed pull request, and asks for your decision
+  before the merge: a developer agent makes the change on a branch of your
+  repository and opens its pull request, a reviewer agent checks it, you
+  decide, and the job ends when the pull request is merged.
+notes: |
+  The code stays in your repository. The developer commits a summary of the
+  change on the pull request's branch and links the pull request to the job,
+  so the project's GitHub source tells fab0 what happens to it: an event on
+  the summary's commit after the step completes, such as a review or the
+  merge, verifies it, and the merge ends the job. The task and the review
+  are kept in the delivery folder. fab0 asks for your decision before the
+  merge, but can't stop a merge on GitHub. Each job keeps its summary in
+  .fab0/delivery/<job id>/ and its review in delivery/<job id>/, so tasks
+  may be open side by side; each merged task leaves its summary on your
+  default branch. Two tasks that change the same code still conflict, and
+  two workers in one clone aren't kept apart. If a stage fails, the pull
+  request is closed unmerged, or nobody acts in time, the job stops in
+  "Needs attention".
+start:
+  - { on: api, note: "Started with a task, saved as a file in the delivery folder." }
+executors:
+  developer: { type: queue, runs: local, machine: my-mac, title: Developer agent on my-mac }
+  reviewer: { type: queue, runs: local, machine: my-mac, title: Reviewer agent on my-mac }
+limits: { visits: 5 }
+states:
+  implement:
+    title: Make the change
+    about: The developer makes the change the task asks for, with its tests, on a branch of the repository, commits a summary of what it changed, pushes, opens or updates the pull request and links it to the job. On a new round it follows the review or your comment.
+    run: developer
+    takes: [input.task]
+    makes:
+      summary: { kind: text/markdown, store: code, title: What changed }
+    outputs: { type: object, required: [pull_request], properties: { pull_request: { type: string } } }
+    retries: 1
+    on:
+      done: { to: review, note: The pull request is open. The reviewer gets the task and the summary. }
+      failed: { to: stuck, note: Two attempts made no change. The job waits for you. }
+  review:
+    title: Review the change
+    about: The reviewer checks the pull request against the task, and approves it or asks for changes with its findings.
+    run: reviewer
+    takes: [input.task, implement.summary]
+    makes:
+      review: { kind: text/markdown, store: delivery, title: The review }
+    outputs:
+      {
+        type: object,
+        required: [verdict],
+        properties: { verdict: { enum: [approve, changes] }, findings: { type: string } },
+      }
+    on:
+      done:
+        - { to: decide, where: { verdict: approve }, note: The reviewer approves. You are asked to decide. }
+        - {
+            to: implement,
+            where: { verdict: changes },
+            note: "The findings go back to the developer, who starts a new round.",
+          }
+      failed: { to: stuck, note: No review was made. The pull request is kept. }
+  decide:
+    title: Your decision
+    about: Read the summary and the review, look at the pull request, then approve it to merge or ask for changes.
+    takes: [implement.summary]
+    timeout: 7d
+    on:
+      ship: { to: merge, by: [owner], approves: true, note: You approve the change. Merge its pull request on GitHub. }
+      changes: { to: implement, by: [owner], note: "Your comment goes back to the developer, who starts a new round." }
+      timeout: { to: stuck, note: Nobody decided in seven days. The job waits for you. }
+  merge:
+    title: Merge the pull request
+    about: The approved pull request is merged on GitHub, by you or the way your repository merges. The job ends when GitHub says it merged.
+    timeout: 7d
+    on:
+      github.pull_request.closed:
+        - { to: merged, where: { merged: true }, note: GitHub says the pull request merged. }
+        - { to: stuck, where: { merged: false }, note: The pull request was closed without merging. }
+      merged: { to: merged, by: [owner], note: "You say it merged, when GitHub's event didn't reach fab0." }
+      timeout: { to: stuck, note: Nothing merged in seven days. }
+  stuck:
+    title: Needs attention
+    timeout: 7d
+    on:
+      retry: { to: implement, by: [owner], note: Starts again from the change. }
+      abandon: { to: dropped, by: [owner], note: Ends the job without waiting for a merge. }
+      timeout: { to: dropped, note: Nobody decided in seven days. The job ends without waiting for a merge. }
+  merged: { end: succeeded, title: Merged }
+  dropped: { end: failed, title: Dropped, about: Ended without merging. }

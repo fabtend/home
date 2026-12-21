@@ -1,0 +1,1183 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.fab0.dev/envelope.v7.json",
+  "type": "object",
+  "properties": {
+    "fab0": {
+      "type": "number",
+      "const": 7
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "pipeline": {
+          "type": "string",
+          "description": "the line's name"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": "string",
+          "description": "the line version the run pinned: its document's SHA-256"
+        },
+        "project": {
+          "type": "string",
+          "description": "the project's key"
+        },
+        "practice": {
+          "type": "boolean",
+          "description": "a practice run, which counts no steps"
+        },
+        "startedBy": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "person"
+                },
+                "member": {
+                  "type": "string",
+                  "description": "the member's id"
+                },
+                "via": {
+                  "description": "what the member called through, such as a scheduled task; null when none",
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "kind",
+                "member",
+                "via"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "agent"
+                },
+                "run": {
+                  "type": "string",
+                  "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+                },
+                "executor": {
+                  "type": "string",
+                  "description": "its run's role"
+                },
+                "via": {
+                  "description": "what the agent called through, when it named it",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "run",
+                "executor"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "key"
+                },
+                "id": {
+                  "type": "string",
+                  "description": "the org API key's id, never the key"
+                },
+                "via": {
+                  "description": "what the key's system called through, such as a scheduled task, when named",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "event"
+                },
+                "source": {
+                  "type": "string",
+                  "description": "the source"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "the signal its start rule gave"
+                }
+              },
+              "required": [
+                "kind",
+                "source",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "run"
+                },
+                "run": {
+                  "type": "string",
+                  "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+                },
+                "state": {
+                  "type": "string",
+                  "description": "the state whose step started it, or whose starts did"
+                }
+              },
+              "required": [
+                "kind",
+                "run",
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "schedule"
+                },
+                "rule": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991,
+                  "description": "the rule's place among its line's start rules, from 0"
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "description": "when it was due, which may be earlier than the run started"
+                }
+              },
+              "required": [
+                "kind",
+                "rule",
+                "at"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "inbox"
+                },
+                "item": {
+                  "type": "string",
+                  "description": "the inbox item's id"
+                }
+              },
+              "required": [
+                "kind",
+                "item"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "deliverable"
+                },
+                "deliverable": {
+                  "type": "string",
+                  "description": "the deliverable's id"
+                },
+                "change": {
+                  "type": "string",
+                  "enum": [
+                    "added",
+                    "approved",
+                    "delivered"
+                  ],
+                  "description": "what happened to it"
+                }
+              },
+              "required": [
+                "kind",
+                "deliverable",
+                "change"
+              ],
+              "additionalProperties": false
+            }
+          ],
+          "description": "what started the run"
+        },
+        "subject": {
+          "description": "an outside key, kind:id",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+                },
+                "pipeline": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "pipeline"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "starter": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+                },
+                "pipeline": {
+                  "type": "string"
+                },
+                "state": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "pipeline",
+                "state"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "the run whose starts state started this one: not a parent"
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "pipeline",
+        "title",
+        "description",
+        "version",
+        "project",
+        "practice",
+        "startedBy",
+        "subject",
+        "parent",
+        "starter",
+        "depth"
+      ],
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "about": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "visit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "entered": {
+          "type": "object",
+          "properties": {
+            "signal": {
+              "type": "string"
+            },
+            "payload": {
+              "$ref": "#/$defs/Json"
+            },
+            "actor": {
+              "type": "string",
+              "description": "who sent it: person:<member>, attempt:<id>, fab0, source:<name>, key:<id> …"
+            },
+            "channel": {
+              "description": "where a decision came from",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "comment": {
+              "description": "the decision's typed reply, at most 1,000 characters",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "description": "the note of the outcome that led here",
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "signal",
+            "payload",
+            "actor",
+            "channel",
+            "comment",
+            "note"
+          ],
+          "additionalProperties": false,
+          "description": "why the step runs (H.2)"
+        }
+      },
+      "required": [
+        "name",
+        "title",
+        "about",
+        "visit",
+        "entered"
+      ],
+      "additionalProperties": false
+    },
+    "attempt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "of": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991,
+          "description": "the attempts the state allows: its retries and one"
+        },
+        "deadline": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "description": "an ISO 8601 time in UTC"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lease": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+              "description": "an ISO 8601 time in UTC"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "when a taken queue attempt's lease ends; null for every other type"
+        }
+      },
+      "required": [
+        "id",
+        "n",
+        "of",
+        "deadline",
+        "lease"
+      ],
+      "additionalProperties": false
+    },
+    "executor": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "about": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "command": {
+          "description": "a script worker's role's command (I.12, ADR 0093): the line the worker runs in the project folder; absent for every other role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "title",
+        "about"
+      ],
+      "additionalProperties": false,
+      "description": "the role that works the step"
+    },
+    "uses": {
+      "description": "the workers the state names, to load before working the step; absent when none",
+      "$ref": "#/$defs/Uses"
+    },
+    "with": {
+      "description": "the state's `with`: the line's message to the step",
+      "$ref": "#/$defs/Json"
+    },
+    "data": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Json"
+      },
+      "description": "earlier steps' outputs, by state (E.9)"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "takes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "the deliverable's name, as the reference writes it after its ."
+          },
+          "kind": {
+            "description": "its media type; null for a handed one that wasn't handed",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "description": "the state that made it; null for input.<name>",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the version resolved (T.5); null when there is none to take"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "store": {
+            "description": "the store its place is in, as the project file names it; absent when there is no place to give (ADR 0093)",
+            "type": "string"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "repository": {
+                        "type": "string",
+                        "description": "a git store's repository, <owner>/<name>, which the session has"
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "the file's path in the repository"
+                      },
+                      "ref": {
+                        "type": "string",
+                        "description": "the commit that holds it, its full SHA"
+                      }
+                    },
+                    "required": [
+                      "repository",
+                      "path",
+                      "ref"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "url": {
+                        "type": "string"
+                      },
+                      "expires": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                            "description": "an ISO 8601 time in UTC"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "url",
+                      "expires"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "state",
+          "version",
+          "title",
+          "place"
+        ],
+        "additionalProperties": false
+      },
+      "description": "exactly the state's takes, in its order (section 3.1)"
+    },
+    "makes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "description": "the media type the line asks for"
+          },
+          "store": {
+            "type": "string",
+            "description": "where the worker must put it"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "save": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "description": "write the file here, relative to the project's folder"
+                      }
+                    },
+                    "required": [
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "upload": {
+                        "type": "object",
+                        "properties": {
+                          "url": {
+                            "type": "string",
+                            "description": "PUT the file to this link"
+                          },
+                          "key": {
+                            "type": "string",
+                            "description": "the object's key, to report in `made`"
+                          },
+                          "expires": {
+                            "type": "string",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                            "description": "an ISO 8601 time in UTC"
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "key",
+                          "expires"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "upload"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "address": {
+                        "type": "boolean",
+                        "const": true,
+                        "description": "put it where the service keeps it, and report its address"
+                      }
+                    },
+                    "required": [
+                      "address"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "repository": {
+                        "type": "string",
+                        "description": "a git store's repository, <owner>/<name>"
+                      },
+                      "path": {
+                        "type": "string",
+                        "description": "commit the file here, relative to the repository's top, and report its path and ref"
+                      }
+                    },
+                    "required": [
+                      "repository",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "copy": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "store": {
+                    "type": "string"
+                  },
+                  "save": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "path": {
+                                "type": "string",
+                                "description": "write the file here, relative to the project's folder"
+                              }
+                            },
+                            "required": [
+                              "path"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "upload": {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": "string",
+                                    "description": "PUT the file to this link"
+                                  },
+                                  "key": {
+                                    "type": "string",
+                                    "description": "the object's key, to report in `made`"
+                                  },
+                                  "expires": {
+                                    "type": "string",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                    "description": "an ISO 8601 time in UTC"
+                                  }
+                                },
+                                "required": [
+                                  "url",
+                                  "key",
+                                  "expires"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "required": [
+                              "upload"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "address": {
+                                "type": "boolean",
+                                "const": true,
+                                "description": "put it where the service keeps it, and report its address"
+                              }
+                            },
+                            "required": [
+                              "address"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "repository": {
+                                "type": "string",
+                                "description": "a git store's repository, <owner>/<name>"
+                              },
+                              "path": {
+                                "type": "string",
+                                "description": "commit the file here, relative to the repository's top, and report its path and ref"
+                              }
+                            },
+                            "required": [
+                              "repository",
+                              "path"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "store",
+                  "save"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "a second store the worker also saves it to"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "store",
+          "title",
+          "save",
+          "copy"
+        ],
+        "additionalProperties": false
+      },
+      "description": "exactly the state's makes, in its order (section 3.2)"
+    },
+    "outputs": {
+      "anyOf": [
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Json"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "the JSON Schema `complete`'s outputs must satisfy"
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "signal": {
+            "type": "string",
+            "description": "a signal the step's result, or its role with rights: runs, can raise"
+          },
+          "to": {
+            "type": "string",
+            "description": "the state it leads to"
+          },
+          "title": {
+            "description": "that state's title",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "note": {
+            "description": "what the outcome means and what happens next",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "where": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "signal",
+          "to",
+          "title",
+          "note",
+          "where"
+        ],
+        "additionalProperties": false
+      },
+      "description": "what the step's result can do next (section 3.4)"
+    },
+    "children": {
+      "type": "object",
+      "properties": {
+        "allowed": {
+          "type": "boolean",
+          "description": "whether this step may start a child now: its state has `children`, within depth and the cap"
+        },
+        "pipeline": {
+          "description": "the one line its children may run, or null for any",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "left": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "the children the run may still start (`limits.children`)"
+        },
+        "started": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+          },
+          "description": "the children this visit has started"
+        }
+      },
+      "required": [
+        "allowed",
+        "pipeline",
+        "left",
+        "started"
+      ],
+      "additionalProperties": false
+    },
+    "rights": {
+      "description": "what this step id authorizes: step, this step's Work tools and its deliverables' links; runs, also floor, map, list_runs, get_run, get_record, start_run, signal and cancel_run on its project's runs, while the attempt is live",
+      "$ref": "#/$defs/Rights"
+    },
+    "api": {
+      "type": "string",
+      "minLength": 1,
+      "description": "https://<host>/api/v1"
+    }
+  },
+  "required": [
+    "fab0",
+    "run",
+    "state",
+    "attempt",
+    "executor",
+    "with",
+    "data",
+    "links",
+    "takes",
+    "makes",
+    "outputs",
+    "outcomes",
+    "children",
+    "rights",
+    "api"
+  ],
+  "additionalProperties": false,
+  "title": "fab0 envelope",
+  "description": "What a step's worker reads with its step id (I.4)",
+  "$defs": {
+    "Json": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "__schema0": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema0"
+          }
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema0"
+          }
+        }
+      ]
+    },
+    "Uses": {
+      "type": "object",
+      "properties": {
+        "skills": {
+          "description": "skills, each `name` or `plugin:skill`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "agents": {
+          "description": "agents, each `name` or `plugin:agent`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "plugins": {
+          "description": "plugins, each `name@marketplace`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "the workers the step names, which fab0 treats as opaque names"
+    },
+    "Rights": {
+      "type": "string",
+      "enum": [
+        "step",
+        "runs"
+      ],
+      "description": "what the role's step id authorizes: step (the default), its own attempt's Work tools; runs, also floor, map, list_runs, get_run, get_record, start_run, signal and cancel_run on its project's runs, while its attempt is live"
+    }
+  }
+}

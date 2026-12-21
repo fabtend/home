@@ -1,0 +1,43 @@
+version: 3
+name: publish-post
+title: Publish a post
+description: Publishes one approved post to one channel at the time you gave, and keeps its link.
+notes: |
+  A prepare-post job starts it with the approved text and image and the time
+  to publish, publish_at. It waits for that time, then asks for the post to
+  be published. A failed job never blocks the others.
+executors:
+  publisher: { type: manual, by: [owner], runs: local, machine: my-mac, title: "You, on my-mac", publishes: true }
+states:
+  wait:
+    title: Wait for the post's time
+    about: Holds the post until the time you gave when you approved it, publish_at. Withdraw it to stop it before then. Without a valid time it waits for nothing but you, a week at most.
+    until: { ref: input.publish_at }
+    timeout: 7d
+    on:
+      due: { to: publish, note: "The post's time has come." }
+      timeout:
+        {
+          to: withdrawn,
+          note: "A week passed with no post time reached: it was more than a week away, or no valid time was given. The post is not published.",
+        }
+      withdraw: { to: withdrawn, by: [owner], note: Ends the job before the post's time. The post is not published. }
+  publish:
+    title: Publish to the channel
+    about: Post the text with the image on the channel, then give the post's link.
+    run: publisher
+    takes: [parent.text_linkedin, parent.image]
+    timeout: 1d
+    outputs: { type: object, required: [live_url], properties: { live_url: { type: string } } }
+    on:
+      done: { to: published, note: The post is live. Its link is kept with the job. }
+      failed: { to: stuck, note: The post was not published. It is NOT live. }
+  stuck:
+    title: Needs attention
+    timeout: 7d
+    on:
+      retry: { to: publish, by: [owner], note: Asks for the post to be published again. }
+      abandon: { to: withdrawn, by: [owner], note: Ends the job. The post is not published. }
+      timeout: { to: withdrawn, note: Nobody decided in seven days. The post is not published. }
+  published: { end: succeeded, title: Published }
+  withdrawn: { end: failed, title: Not published }
