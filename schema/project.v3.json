@@ -1,0 +1,411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.fab0.dev/project.v3.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 3
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$",
+      "description": "the project's key in its org"
+    },
+    "title": {
+      "description": "what people see the project called, at most 80 characters",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\r\\n]*$"
+    },
+    "description": {
+      "description": "what the project is for, at most 1,000 characters",
+      "type": "string",
+      "minLength": 1
+    },
+    "client": {
+      "description": "a label: whose work it is, at most 80 characters",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\r\\n]*$"
+    },
+    "stores": {
+      "description": "named places for files",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,62}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Store"
+      }
+    },
+    "people": {
+      "description": "groups for by, owner and notify: emails, roles, guest and <kind>:<name>",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,62}$"
+      },
+      "additionalProperties": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "channels": {
+      "description": "named places to notify and ask; claude always exists and is never declared",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,62}$",
+        "not": {
+          "const": "claude"
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Channel"
+      }
+    },
+    "notify": {
+      "description": "who is told what needs them, and where: a group or role to channel names",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,62}$"
+      },
+      "additionalProperties": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        }
+      }
+    },
+    "steering": {
+      "$ref": "#/$defs/Steering"
+    }
+  },
+  "required": [
+    "version",
+    "project"
+  ],
+  "additionalProperties": false,
+  "title": "fab0 project file",
+  "description": "A fab0 project file: .fab0/fab0.yml",
+  "$defs": {
+    "Store": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "local"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^(?:\\.|\\.\\/|(?:\\.\\/)?(?!\\.(?:\\/|$))(?![A-Za-z]:)(?!~)(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+(?:\\/(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+)*\\/?)$",
+              "description": "a folder relative to the project folder; {run}, as one whole folder, once, is each job's id (ADR 0106)"
+            },
+            "machine": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "description": "the machine the folder is on"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "machine"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "s3"
+            },
+            "endpoint": {
+              "type": "string",
+              "pattern": "^https:\\/\\/(?:\\[[0-9A-Fa-f:.]+\\]|[^\\s/\\\\?#@:\\[\\]]+)(?::0*(?:6553[0-5]|655[0-2]\\d|65[0-4]\\d{2}|6[0-4]\\d{3}|[1-5]\\d{4}|\\d{1,4})?)?(?:[/\\\\?#]\\S*)?$",
+              "description": "the bucket's S3-compatible endpoint: https:// and a host, with no path"
+            },
+            "bucket": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$",
+              "description": "the bucket"
+            },
+            "prefix": {
+              "description": "the folder in the bucket fab0's files go under",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^(?!\\/)(?!.*\\/\\/)(?!(.*\\/)?\\.{1,2}(\\/|$))[^\\x00-\\x1F\\x7F-\\x9F\\u2028\\u2029\\\\]*$"
+            },
+            "region": {
+              "description": "the region links are signed for; us-east-1 when none is given",
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,32}$"
+            },
+            "secret": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+              "description": "the secret holding the key, as <ACCESS_KEY_ID>:<SECRET_ACCESS_KEY>"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "endpoint",
+            "bucket",
+            "secret"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "url"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "git"
+            },
+            "repository": {
+              "type": "string",
+              "maxLength": 140,
+              "pattern": "^(?!\\.{1,2}\\/)[A-Za-z0-9][A-Za-z0-9_.-]{0,38}\\/(?!\\.{1,2}$)(?![A-Za-z0-9_.-]*\\.[Gg][Ii][Tt]$)[A-Za-z0-9_.-]{1,100}$",
+              "description": "the repository, <owner>/<name>, as its host names it"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "allOf": [
+                {
+                  "pattern": "^(?:\\.|\\.\\/|(?:\\.\\/)?(?!\\.(?:\\/|$))(?![A-Za-z]:)(?!~)(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+(?:\\/(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+)*\\/?)$"
+                },
+                {
+                  "pattern": "^(?!(?:.*\\/)?\\.[Gg][Ii][Tt](?:\\/|$))"
+                }
+              ],
+              "description": "a folder in the repository, relative to its top; {run}, as one whole folder, once, is each job's id (ADR 0106)"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "repository",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "shelf"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "a named place where deliverables are kept"
+    },
+    "Channel": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "email"
+            },
+            "to": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[^@\\s]+@[^@\\s]+$"
+              }
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "slack"
+            },
+            "channel": {
+              "type": "string",
+              "pattern": "^(#[^\\s]+|[A-Z0-9]+)$"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            }
+          },
+          "required": [
+            "kind",
+            "channel"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "webhook"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https:\\/\\/(?:\\[[0-9A-Fa-f:.]+\\]|[^\\s/\\\\?#@:\\[\\]]+)(?::0*(?:6553[0-5]|655[0-2]\\d|65[0-4]\\d{2}|6[0-4]\\d{3}|[1-5]\\d{4}|\\d{1,4})?)?(?:[/\\\\?#]\\S*)?$"
+            },
+            "secret": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,62}$",
+              "description": "a signed source of the org, its pair"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            }
+          },
+          "required": [
+            "kind",
+            "url",
+            "secret",
+            "source"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "a place where a gate's question is shown and people are notified"
+    },
+    "Steering": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "description": "a child session per ready step (the default), or one session complete hands the next step",
+          "type": "string",
+          "enum": [
+            "child-per-step",
+            "same-session"
+          ]
+        },
+        "parallel": {
+          "description": "child sessions at once, 1 to 16; default 3",
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "check_every": {
+          "description": "how often a steering session asks again, 1m to 1h; default 2m",
+          "type": "string",
+          "pattern": "^[1-9][0-9]*[smhd]$"
+        },
+        "quiet_after": {
+          "description": "a queue step untaken this long, with no one listening, is nudged; 5m to 7d; default 15m",
+          "type": "string",
+          "pattern": "^[1-9][0-9]*[smhd]$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

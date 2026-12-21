@@ -1,0 +1,89 @@
+version: 3
+name: weekly-video
+title: Make a weekly video
+description: |
+  Turns one idea from the inbox into a short video: a script, a voice-over
+  made on your own machine with no AI model, your edit, and your client's
+  approval by email. It ends when the client approves the video.
+notes: |
+  Use this line for one video a week. Add ideas to the inbox; each Monday
+  one is started. The voice-over is made by fab0's script worker, a small
+  program you run on your machine with a worker key: it runs the command
+  below in the project's folder, and nothing else. You edit the video yourself
+  and save it to the project's Shelf. Your client gets an email with a link
+  to watch it and approve it or ask for changes. If a stage fails or nobody
+  decides in time, the job stops in "Needs attention".
+start:
+  - { on: inbox, note: "Start an idea from the inbox by hand, whenever you like." }
+  - {
+      on: schedule,
+      every: [mon],
+      at: "09:00",
+      timezone: UTC,
+      take: inbox,
+      note: "One idea from the inbox is started each Monday morning.",
+    }
+executors:
+  writer: { type: queue, runs: local, machine: my-mac, title: Writer on my-mac }
+  voice:
+    type: queue
+    runs: local
+    machine: my-mac
+    command: ./video/voice-over.sh
+    title: Voice-over on my-mac
+    about: fab0's script worker runs this command in the project's folder. It reads the script from the file FAB0_TAKES_SCRIPT names and writes a WAV file where FAB0_MAKES_VOICE names.
+  editor: { type: manual, by: [owner], runs: local, machine: my-mac, title: "You, editing on my-mac" }
+states:
+  script:
+    title: Write the script
+    about: The writer turns the idea, the inbox item's note handed as the file idea, into a voice-over script of plain sentences, as it will be read aloud. A new round, after changes or a retry, brings your comment with it.
+    run: writer
+    takes: [input.idea]
+    makes:
+      script: { kind: text/plain, store: work, copy: shelf, title: Voice-over script }
+    retries: 1
+    on:
+      done: { to: voice, note: The script is saved. The script worker reads it aloud. }
+      failed: { to: stuck, note: No attempt produced a script. The job waits for you. }
+  voice:
+    title: Record the voice-over
+    about: The script worker on your machine runs the voice-over command on the script, with no AI model, and saves the sound file it writes.
+    run: voice
+    takes: [script.script]
+    makes:
+      voice: { kind: audio/wav, store: work, copy: shelf, title: Voice-over }
+    timeout: 1h
+    on:
+      done: { to: edit, note: The voice-over is saved. You are asked to edit the video. }
+      failed: { to: stuck, note: The command failed or made no sound file. Its last output is in the job's record. }
+  edit:
+    title: Edit the video
+    about: Take this step, open the script and the voice-over in the video folder or on the Shelf, edit the video, and save it as the file video, an MP4, to the Shelf.
+    run: editor
+    takes: [script.script, voice.voice]
+    makes:
+      video: { kind: video/mp4, store: shelf, title: Video }
+    timeout: 7d
+    on:
+      done: { to: client, note: The video is saved. Your client is asked to approve it. }
+      failed: { to: stuck, note: No video was saved. The script and the voice-over are kept. }
+      timeout: { to: stuck, note: "Nobody edited the video in time. The script and the voice-over are kept." }
+  client:
+    title: Your client's approval
+    about: Your client gets an email with a link to watch the video and approve it, or ask for changes with a comment. You can answer here too.
+    takes: [edit.video]
+    ask: [claude, client-mail]
+    timeout: 7d
+    on:
+      approve: { to: approved, by: [owner, guest], approves: true, note: "The video is approved. The job ends." }
+      changes: { to: edit, by: [owner, guest], note: "The comment comes back to you with the video, for a new edit." }
+      timeout: { to: stuck, note: "Nobody decided in time. The video is kept." }
+  stuck:
+    title: Needs attention
+    timeout: 7d
+    on:
+      retry: { to: script, by: [owner], note: "The writer starts a new round from the idea, with your comment." }
+      abandon: { to: dropped, by: [owner], note: Ends the job. Files stay where they are. }
+      timeout: { to: dropped, note: "Nobody decided in seven days. The job ends, and the files stay where they are." }
+  approved: { end: succeeded, title: Approved }
+  dropped: { end: failed, title: Dropped, about: Ended without the client's approval. }

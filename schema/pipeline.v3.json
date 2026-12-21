@@ -1,0 +1,1316 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.fab0.dev/pipeline.v3.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 3
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$",
+      "description": "the line's name, unique in its project; the file's name without .yml"
+    },
+    "project": {
+      "description": "the project the line belongs to",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{0,62}$"
+    },
+    "title": {
+      "description": "the line's name for people, one line of at most 80 characters",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\r\\n]*$"
+    },
+    "description": {
+      "description": "what the line is for, at most 1,000 characters",
+      "type": "string",
+      "minLength": 1
+    },
+    "owner": {
+      "description": "who is asked about the line's jobs: an email or a group; the project's owners by default",
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "description": "when to use the line and when not, at most 1,000 characters",
+      "type": "string",
+      "minLength": 1
+    },
+    "stores": {
+      "description": "stores used only by this line",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,62}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Store"
+      }
+    },
+    "executors": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]{0,62}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Executor"
+      },
+      "description": "the line's roles"
+    },
+    "start": {
+      "description": "how jobs of this line begin; without it, only when another line starts it",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Start"
+      }
+    },
+    "limits": {
+      "$ref": "#/$defs/Limits"
+    },
+    "states": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,62}$",
+        "not": {
+          "enum": [
+            "input",
+            "parent"
+          ]
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/State"
+      },
+      "minProperties": 1,
+      "description": "the stages; the first key is the first stage"
+    }
+  },
+  "required": [
+    "version",
+    "name",
+    "executors",
+    "states"
+  ],
+  "additionalProperties": false,
+  "title": "fab0 line",
+  "description": "A fab0 line: one file, .fab0/lines/<name>.yml",
+  "$defs": {
+    "Store": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "local"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^(?:\\.|\\.\\/|(?:\\.\\/)?(?!\\.(?:\\/|$))(?![A-Za-z]:)(?!~)(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+(?:\\/(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+)*\\/?)$",
+              "description": "a folder relative to the project folder; {run}, as one whole folder, once, is each job's id (ADR 0106)"
+            },
+            "machine": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "description": "the machine the folder is on"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "path",
+            "machine"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "s3"
+            },
+            "endpoint": {
+              "type": "string",
+              "pattern": "^https:\\/\\/(?:\\[[0-9A-Fa-f:.]+\\]|[^\\s/\\\\?#@:\\[\\]]+)(?::0*(?:6553[0-5]|655[0-2]\\d|65[0-4]\\d{2}|6[0-4]\\d{3}|[1-5]\\d{4}|\\d{1,4})?)?(?:[/\\\\?#]\\S*)?$",
+              "description": "the bucket's S3-compatible endpoint: https:// and a host, with no path"
+            },
+            "bucket": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$",
+              "description": "the bucket"
+            },
+            "prefix": {
+              "description": "the folder in the bucket fab0's files go under",
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^(?!\\/)(?!.*\\/\\/)(?!(.*\\/)?\\.{1,2}(\\/|$))[^\\x00-\\x1F\\x7F-\\x9F\\u2028\\u2029\\\\]*$"
+            },
+            "region": {
+              "description": "the region links are signed for; us-east-1 when none is given",
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,32}$"
+            },
+            "secret": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+              "description": "the secret holding the key, as <ACCESS_KEY_ID>:<SECRET_ACCESS_KEY>"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "endpoint",
+            "bucket",
+            "secret"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "url"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "git"
+            },
+            "repository": {
+              "type": "string",
+              "maxLength": 140,
+              "pattern": "^(?!\\.{1,2}\\/)[A-Za-z0-9][A-Za-z0-9_.-]{0,38}\\/(?!\\.{1,2}$)(?![A-Za-z0-9_.-]*\\.[Gg][Ii][Tt]$)[A-Za-z0-9_.-]{1,100}$",
+              "description": "the repository, <owner>/<name>, as its host names it"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "allOf": [
+                {
+                  "pattern": "^(?:\\.|\\.\\/|(?:\\.\\/)?(?!\\.(?:\\/|$))(?![A-Za-z]:)(?!~)(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+(?:\\/(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+)*\\/?)$"
+                },
+                {
+                  "pattern": "^(?!(?:.*\\/)?\\.[Gg][Ii][Tt](?:\\/|$))"
+                }
+              ],
+              "description": "a folder in the repository, relative to its top; {run}, as one whole folder, once, is each job's id (ADR 0106)"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind",
+            "repository",
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "const": "shelf"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "a named place where deliverables are kept"
+    },
+    "Executor": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "http"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https:\\/\\/(?:\\[[0-9A-Fa-f:.]+\\]|[^\\s/\\\\?#@:\\[\\]]+)(?::0*(?:6553[0-5]|655[0-2]\\d|65[0-4]\\d{2}|6[0-4]\\d{3}|[1-5]\\d{4}|\\d{1,4})?)?(?:[/\\\\?#]\\S*)?$"
+            },
+            "secret": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+            },
+            "rights": {
+              "$ref": "#/$defs/Rights"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            },
+            "runs": {
+              "description": "where the role works: local or cloud (the default)",
+              "type": "string",
+              "enum": [
+                "local",
+                "cloud"
+              ]
+            },
+            "machine": {
+              "description": "with runs: local, which machine's workers may take the step",
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+            },
+            "publishes": {
+              "description": "its steps publish, send or deliver outside fab0: in a practice job a person plays them by hand",
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "url",
+            "secret"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "claude-routine"
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https:\\/\\/api\\.anthropic\\.com\\/v1\\/claude_code\\/routines\\/trig_[A-Za-z0-9]{1,64}\\/fire$"
+            },
+            "secret": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+            },
+            "rights": {
+              "$ref": "#/$defs/Rights"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            },
+            "runs": {
+              "description": "where the role works: local or cloud (the default)",
+              "type": "string",
+              "enum": [
+                "local",
+                "cloud"
+              ]
+            },
+            "machine": {
+              "description": "with runs: local, which machine's workers may take the step",
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+            },
+            "publishes": {
+              "description": "its steps publish, send or deliver outside fab0: in a practice job a person plays them by hand",
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "url",
+            "secret"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "manual"
+            },
+            "by": {
+              "description": "who may take its attempts",
+              "$ref": "#/$defs/By"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            },
+            "runs": {
+              "description": "where the role works: local or cloud (the default)",
+              "type": "string",
+              "enum": [
+                "local",
+                "cloud"
+              ]
+            },
+            "machine": {
+              "description": "with runs: local, which machine's workers may take the step",
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+            },
+            "publishes": {
+              "description": "its steps publish, send or deliver outside fab0: in a practice job a person plays them by hand",
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "type",
+            "by"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "queue"
+            },
+            "command": {
+              "type": "string",
+              "pattern": "^(?=.*[^\\s\\u2800\\uFFFC])[^\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}\\p{Cs}\\p{Co}\\p{Cn}\\p{DI}]+$",
+              "description": "the command a script worker runs in the project folder: one line that prints, nothing that doesn't"
+            },
+            "rights": {
+              "$ref": "#/$defs/Rights"
+            },
+            "title": {
+              "description": "what people see it called, one line of at most 80 characters",
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[^\\r\\n]*$"
+            },
+            "about": {
+              "description": "what it is or needs, in words, at most 1,000 characters",
+              "type": "string",
+              "minLength": 1
+            },
+            "runs": {
+              "description": "where the role works: local or cloud (the default)",
+              "type": "string",
+              "enum": [
+                "local",
+                "cloud"
+              ]
+            },
+            "machine": {
+              "description": "with runs: local, which machine's workers may take the step",
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+            },
+            "publishes": {
+              "description": "its steps publish, send or deliver outside fab0: in a practice job a person plays them by hand",
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "a role: who or what works a stage",
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "runs": {
+                "const": "local"
+              }
+            },
+            "required": [
+              "runs"
+            ]
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "machine": true
+            },
+            "required": [
+              "machine"
+            ]
+          },
+          "else": {
+            "type": "object",
+            "not": {
+              "type": "object",
+              "properties": {
+                "machine": true
+              },
+              "required": [
+                "machine"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "Rights": {
+      "type": "string",
+      "enum": [
+        "step",
+        "runs"
+      ],
+      "description": "what the role's step id authorizes: step (the default), its own attempt's Work tools; runs, also floor, map, list_runs, get_run, get_record, start_run, signal and cancel_run on its project's runs, while its attempt is live"
+    },
+    "By": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "emails, roles (owner, admin, operator, approver), guest, <kind>:<name>, and groups of the project file's people; on an outcome, also executor:<name>, a role of this line whose rights are runs (E.7)"
+    },
+    "Start": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ApiStart"
+        },
+        {
+          "$ref": "#/$defs/InboxStart"
+        },
+        {
+          "$ref": "#/$defs/ScheduleStart"
+        },
+        {
+          "$ref": "#/$defs/DeliverableStart"
+        },
+        {
+          "$ref": "#/$defs/SourceStart"
+        }
+      ],
+      "description": "how jobs of the line begin"
+    },
+    "ApiStart": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "string",
+          "const": "api"
+        },
+        "note": {
+          "description": "shown wherever the rule is, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "additionalProperties": false
+    },
+    "InboxStart": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "string",
+          "const": "inbox"
+        },
+        "as": {
+          "description": "the deliverable the item's note becomes, a text/markdown file on the project's Shelf, handed as input.<as>; idea by default",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+        },
+        "note": {
+          "description": "shown wherever the rule is, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "additionalProperties": false
+    },
+    "ScheduleStart": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "string",
+          "const": "schedule"
+        },
+        "every": {
+          "description": "day, weekday, week, month, or a list of mon … sun; one of every or cron",
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "day",
+                "weekday",
+                "week",
+                "month"
+              ]
+            },
+            {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ]
+              }
+            }
+          ]
+        },
+        "at": {
+          "description": "with every: the time of day",
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "cron": {
+          "description": "instead of every and at",
+          "type": "string",
+          "pattern": "^[0-9*,/-]+( [0-9*,/-]+){4}$"
+        },
+        "timezone": {
+          "description": "the zone at, cron, from and until are read in; UTC by default",
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "until": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "take": {
+          "description": "start the line's next planned inbox item",
+          "type": "string",
+          "const": "inbox"
+        },
+        "note": {
+          "description": "shown wherever the rule is, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "every": true,
+            "at": true
+          },
+          "required": [
+            "every",
+            "at"
+          ],
+          "not": {
+            "type": "object",
+            "properties": {
+              "cron": true
+            },
+            "required": [
+              "cron"
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "cron": true
+          },
+          "required": [
+            "cron"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "every": true
+                },
+                "required": [
+                  "every"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "at": true
+                },
+                "required": [
+                  "at"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "DeliverableStart": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "string",
+          "enum": [
+            "deliverable.added",
+            "deliverable.approved",
+            "deliverable.delivered"
+          ]
+        },
+        "where": {
+          "type": "object",
+          "properties": {
+            "line": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,62}$"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,62}$"
+                  }
+                }
+              ]
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+                  }
+                }
+              ]
+            },
+            "kind": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              ]
+            },
+            "labels": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "note": {
+          "description": "shown wherever the rule is, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "additionalProperties": false
+    },
+    "SourceStart": {
+      "type": "object",
+      "properties": {
+        "on": {
+          "type": "string",
+          "pattern": "^(?!(api|inbox|schedule|deliverable\\.added|deliverable\\.approved|deliverable\\.delivered)$).+$",
+          "description": "a source's signal, ext.<source>.<name>, such as ext.forms.submitted"
+        },
+        "where": {
+          "description": "fields of its payload and the values they must equal",
+          "$ref": "#/$defs/Where"
+        },
+        "note": {
+          "description": "shown wherever the rule is, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "additionalProperties": false
+    },
+    "Where": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "description": "fields of the payload and the values they must equal"
+    },
+    "Limits": {
+      "type": "object",
+      "properties": {
+        "children": {
+          "description": "child jobs a job may start over its life; default 20",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "depth": {
+          "description": "how deep jobs started from this line may nest; default 2",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "visits": {
+          "description": "rounds per stage in one job; default 10",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "additionalProperties": false
+    },
+    "State": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EndState"
+        },
+        {
+          "$ref": "#/$defs/StepState"
+        }
+      ]
+    },
+    "EndState": {
+      "type": "object",
+      "properties": {
+        "end": {
+          "type": "string",
+          "enum": [
+            "succeeded",
+            "failed"
+          ],
+          "description": "entering the state ends the job with this status"
+        },
+        "title": {
+          "description": "what people see it called, one line of at most 80 characters",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*$"
+        },
+        "about": {
+          "description": "what it is or needs, in words, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "end"
+      ],
+      "additionalProperties": false
+    },
+    "StepState": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "description": "what people see it called, one line of at most 80 characters",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*$"
+        },
+        "about": {
+          "description": "what it is or needs, in words, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        },
+        "run": {
+          "description": "the role given the step on entry",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "with": {
+          "description": "passed to the step in its message, as written",
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "uses": {
+          "description": "the workers the step names; only with run",
+          "$ref": "#/$defs/Uses"
+        },
+        "timeout": {
+          "description": "each attempt's deadline, or, without run, the round's",
+          "type": "string",
+          "pattern": "^[1-9][0-9]*[smhd]$"
+        },
+        "retries": {
+          "description": "attempts after the first within a round; default 0",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "outputs": {
+          "description": "a JSON Schema (draft 2020-12) that complete's outputs must satisfy",
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        "takes": {
+          "description": "the deliverables the stage needs",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,62}\\.[a-z][a-z0-9_-]{0,62}$"
+          }
+        },
+        "makes": {
+          "description": "the deliverables the step must produce; only with run",
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Make"
+          }
+        },
+        "children": {
+          "description": "the step may start child jobs, of this line only when named",
+          "anyOf": [
+            {
+              "type": "boolean",
+              "const": true
+            },
+            {
+              "type": "object",
+              "properties": {
+                "pipeline": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,62}$"
+                },
+                "takes": {
+                  "description": "the deliverables handed down, which the job started reads as parent.<name>",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,62}\\.[a-z][a-z0-9_-]{0,62}$"
+                  }
+                },
+                "input": {
+                  "description": "the input of the job started: scalars, or { ref } read from this job",
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/Value"
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "until": {
+          "description": "the job waits in the stage until this time, then receives due; only without run",
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^(\\d{4}-\\d{2}-\\d{2})T([01]\\d|2[0-3]):[0-5]\\d:([0-5]\\d|60)(\\.\\d+)?(Z|[+-]([01]\\d|2[0-3]):[0-5]\\d)$"
+            },
+            {
+              "$ref": "#/$defs/Ref"
+            }
+          ]
+        },
+        "ask": {
+          "description": "the channels where the gate's question is shown; only without run",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          }
+        },
+        "starts": {
+          "description": "on entry, starts one job of another line and moves on; only without run",
+          "type": "object",
+          "properties": {
+            "pipeline": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,62}$",
+              "description": "a line of the same project"
+            },
+            "takes": {
+              "description": "the deliverables handed down, which the job started reads as parent.<name>",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,62}\\.[a-z][a-z0-9_-]{0,62}$"
+              }
+            },
+            "input": {
+              "description": "the input of the job started: scalars, or { ref } read from this job",
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/Value"
+              }
+            }
+          },
+          "required": [
+            "pipeline"
+          ],
+          "additionalProperties": false
+        },
+        "on": {
+          "description": "where each signal leads",
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z0-9_-]+)*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Target"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "Uses": {
+      "type": "object",
+      "properties": {
+        "skills": {
+          "description": "skills, each `name` or `plugin:skill`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "agents": {
+          "description": "agents, each `name` or `plugin:agent`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "plugins": {
+          "description": "plugins, each `name@marketplace`, at most 16 names of at most 128 characters",
+          "maxItems": 16,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "the workers the step names, which fab0 treats as opaque names"
+    },
+    "Make": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "pattern": "^[a-z]+\\/[a-z0-9.+-]+$"
+        },
+        "store": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$",
+          "description": "where the worker must put it"
+        },
+        "copy": {
+          "description": "a second store the worker also puts it in",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$"
+        },
+        "versions": {
+          "description": "one current copy (the default), or each round's kept",
+          "type": "string",
+          "enum": [
+            "one",
+            "keep"
+          ]
+        },
+        "title": {
+          "description": "what people see it called, one line of at most 80 characters",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*$"
+        },
+        "about": {
+          "description": "what it is or needs, in words, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "store"
+      ],
+      "additionalProperties": false
+    },
+    "Value": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        {
+          "$ref": "#/$defs/Ref"
+        }
+      ]
+    },
+    "Ref": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "type": "string",
+          "pattern": "^(input|[a-z][a-z0-9_-]{0,62})\\.(?!__proto__$)[A-Za-z_][A-Za-z0-9_]{0,63}$",
+          "description": "the field a value is read from: <state>.<field> or input.<field>"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false,
+      "description": "a value read from the job when it enters the state that holds it"
+    },
+    "Target": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+        },
+        {
+          "$ref": "#/$defs/Outcome"
+        },
+        {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Outcome"
+          }
+        }
+      ],
+      "description": "where a signal leads"
+    },
+    "Outcome": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,62}$",
+          "description": "where the job goes"
+        },
+        "where": {
+          "$ref": "#/$defs/Where"
+        },
+        "by": {
+          "description": "who may send the signal (E.7)",
+          "$ref": "#/$defs/By"
+        },
+        "note": {
+          "description": "what the outcome means and what happens next, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        },
+        "approves": {
+          "description": "leaving a gate by this outcome approves the deliverables it takes, in the versions it showed",
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
