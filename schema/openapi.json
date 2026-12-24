@@ -10,7 +10,7 @@
       "post": {
         "operationId": "guide",
         "summary": "fab0 guide",
-        "description": "Explains fab0 and how to use it. Call it first when you are new to fab0, unsure what a tool does, or asked how fab0 works. It needs no sign-in.\n\nfab0 holds the order of work, lines written as YAML, and hands each step to whoever does it.\n\nPass a topic: start (from nothing to a first job), build, explain, work-step and steer (fab0's four skills, as text), lines (the format), stores, templates (ready-made lines to start from), roles (who works a step), workers (worker keys), secrets (the command a person runs; never a value), rights (what a step id may do), runs (reading and moving jobs), problems (validation codes). With no topic, or one it doesn't have, it answers the index: the four roles a session plays, each topic, and where to begin.\n\nIt reads nothing of anyone's account, and changes nothing.",
+        "description": "Explains fab0 and how to use it, to a caller new to fab0, unsure what a tool does, or asked how fab0 works. It needs no sign-in.\n\nfab0 holds the order of work, lines written as YAML, and hands each step to whoever does it.\n\nPass a topic: start (from nothing to a first job), build, explain, work-step and steer (fab0's four skills, as text), lines (the format), stores, templates (ready-made lines to start from), roles (who works a step), workers (worker keys), secrets (the command a person runs to set one), rights (what a step id may do), runs (reading and moving jobs), problems (validation codes). With no topic, or one it doesn't have, it answers the index: the four roles a session plays, each topic, and where to begin.\n\nIt reads nothing of anyone's account, and changes nothing.",
         "tags": [
           "guide"
         ],
@@ -220,7 +220,7 @@
       "post": {
         "operationId": "get_template",
         "summary": "Show a template",
-        "description": "Shows one template: its title, card, kind and version; the line's text; the project file's parts it needs, its stores, groups and channels; and its blanks. A blank is a question the template leaves open, with its choices, the one recommended and why, and the keys of the text each choice sets. A signed-in member is shown the organization's own template of that name before the library's. A name or version it doesn't hold is not-found. The library needs no sign-in. Nothing runs until a line is saved from it, with put_project for its parts and put_pipeline. A channel's address in the library's templates is an example: ask the person for theirs and write it, never the example; an organization's own keeps the address it was saved with.",
+        "description": "Shows one template: its title, card, kind and version; the line's text; the project file's parts it needs, its stores, groups and channels; and its blanks. A blank is a question the template leaves open, with its choices, the one recommended and why, and the keys of the text each choice sets. A signed-in member is shown the organization's own template of that name before the library's. A name or version it doesn't hold is not-found. The library needs no sign-in. Nothing runs until a line is saved from it, with put_project for its parts and put_pipeline. A channel's address in the library's templates is an example, for the person's own to replace; an organization's own keeps the address it was saved with.",
         "tags": [
           "guide"
         ],
@@ -949,7 +949,7 @@
       "post": {
         "operationId": "floor",
         "summary": "Show the floor",
-        "description": "Shows a project's floor, or your organization's when it has several projects and you name none: all its active runs at once, in plain words. For each run: its pipeline and subject, its state and since when, and what it waits on: a step in work, by which executor or person; a step someone must claim; child runs; a signal, and who may send it; or a clock. Then what needs attention: a run only a person moves, a step near its deadline, a stuck run, and the runs that failed or were cancelled in the last 24 hours.\n\nCall it when asked what is going on, and give its text as it is or in your own plain words.\n\nIt reads up to 100 active runs, the oldest first, and lists the 10 latest that failed or were cancelled; its counts say what is beyond them. It has no pages. It shows no payload, outputs or step id, and changes nothing.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it reads the floor of its own project, when the step's envelope has rights: runs.",
+        "description": "Shows a project's floor, or your organization's when it has several projects and you name none: all its active runs at once, in plain words. For each run: its pipeline and subject, its state and since when, and what it waits on: a step in work, by which executor or person; a step someone must claim; child runs; a signal, and who may send it; or a clock. Then what needs attention: a run only a person moves, a step near its deadline, a stuck run, and the runs that failed or were cancelled in the last 24 hours.\n\nIts text is written for a person to read as it is.\n\nIt reads up to 100 active runs, the oldest first, and lists the 10 latest that failed or were cancelled; its counts say what is beyond them. It has no pages. It shows no payload, outputs or step id, and changes no run.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it reads the floor of its own project, when the step's envelope has rights: runs. A queue step's call renews its lease.",
         "tags": [
           "read"
         ],
@@ -1056,7 +1056,7 @@
       "post": {
         "operationId": "map",
         "summary": "Show the map of the factory",
-        "description": "Shows a project's factory, or your organization's when it has several projects and you name none: its active pipelines as one system, as text and as data to draw. For each pipeline: what starts it and on what condition, or that it starts only as a child; the state a run begins at; its states in order, each with its executor (the role), its uses, and every transition: its signal, the state it leads to, who may send it and its condition; and the line a children state may start. Then the edges between lines, and findings: a line nothing starts, a station naming no worker, a uses name not in the catalog, a with over 2 KB.\n\nCall it when asked how the factory is built. A finding refuses nothing.\n\nIt shows up to 100 pipelines, 200 edges and 200 findings; its counts say what is beyond them. It shows no with text, URL or step id.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it reads the map of its own project, when the step's envelope has rights: runs.",
+        "description": "Shows a project's factory, or your organization's when it has several projects and you name none: its active pipelines as one system, as text and as data to draw. For each pipeline: what starts it and on what condition, or that it starts only as a child; the state a run begins at; its states in order, each with its executor (the role), its uses, and every transition: its signal, the state it leads to, who may send it and its condition; and the line a children state may start. Then the edges between lines, and findings: a line nothing starts, a station naming no worker, a uses name not in the catalog, a with over 2 KB.\n\nA finding refuses nothing.\n\nIt shows up to 100 pipelines, 200 edges and 200 findings; its counts say what is beyond them. It shows no with text, URL or step id.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it reads the map of its own project, when the step's envelope has rights: runs. A queue step's call renews its lease.",
         "tags": [
           "read"
         ],
@@ -1163,7 +1163,7 @@
       "post": {
         "operationId": "list_runs",
         "summary": "List runs",
-        "description": "Lists a project's runs, newest first: each run's pipeline, status, subject, parent and times, and its totals: what its ended attempts reported, usage by model and cost in US dollars, with how many reported none, for the run and for its subtree, as the run last sent them. fab0 estimates nothing. Filter by status (active, succeeded, failed, cancelled), by pipeline, by parent to see a run's children, or by practice.\n\nIt answers up to `limit` runs (50 by default, at most 200) and a cursor: pass it back to read the next page, until it is null. Every member of the organization sees all of its runs.\n\nUse get_run for one run's detail, and my_queue for what waits on you. It changes nothing.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it lists the runs of its own project, when the step's envelope has rights: runs.",
+        "description": "Lists a project's runs, newest first: each run's pipeline, status, subject, parent and times, and its totals: what its ended attempts reported, usage by model and cost in US dollars, with how many reported none, for the run and for its subtree, as the run last sent them. fab0 estimates nothing. Filter by status (active, succeeded, failed, cancelled), by pipeline, by parent to see a run's children, or by practice.\n\nIt answers up to `limit` runs (50 by default, at most 200) and a cursor: pass it back to read the next page, until it is null. Every member of the organization sees all of its runs.\n\nget_run shows one run's detail, and my_queue what waits on you. It changes no run.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it lists the runs of its own project, when the step's envelope has rights: runs. A queue step's call renews its lease.",
         "tags": [
           "read"
         ],
@@ -1270,7 +1270,7 @@
       "post": {
         "operationId": "get_run",
         "summary": "Show a run",
-        "description": "Shows one run: its pipeline and pinned version, status, current state and visit, what the state waits for (an attempt, signals and who may send them, children, a timeout), the current attempt, the data earlier steps returned, its links and children, its last 50 attempts, each with its times, its duration and the usage, cost and telemetry its executor reported, its last 50 signals with their outcomes and the checks an ignored one failed, its last 50 transitions, each with who moved the run, and who steers and works it now. Its totals sum its ended attempts' usage by model, cost in US dollars, and how many reported none; the subtree's add each child's. fab0 estimates nothing.\n\nPass the run's id. A run outside your organization answers not-found.\n\nUse it to see why a run is where it is before you signal or claim. It changes nothing.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it reads any run of its own project, when the step's envelope has rights: runs.",
+        "description": "Shows one run: its pipeline and pinned version, status, current state and visit, what the state waits for (an attempt, signals and who may send them, children, a timeout), the current attempt, the data earlier steps returned, its links and children, its last 50 attempts, each with its times, its duration and the usage, cost and telemetry its executor reported, its last 50 signals with their outcomes and the checks an ignored one failed, its last 50 transitions, each with who moved the run, and who steers and works it now. Its totals sum its ended attempts' usage by model, cost in US dollars, and how many reported none; the subtree's add each child's. fab0 estimates nothing.\n\nA run outside your organization answers not-found.\n\nIt says why a run is where it is, and changes no run.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it reads any run of its own project, when the step's envelope has rights: runs. A queue step's call renews its lease.",
         "tags": [
           "read"
         ],
@@ -1377,7 +1377,7 @@
       "post": {
         "operationId": "get_record",
         "summary": "Read a run's record",
-        "description": "Reads a run's whole record, input by input from its start: each input the run took, in order, with its seq, time and kind, the input as recorded, the answer it got, and the records it made: signals with their outcomes and the checks an ignored one failed, transitions with who moved the run and the visit entered, and every status of each attempt, with its outputs and the usage, cost and telemetry its executor reported.\n\nPass the run's id. It answers up to `limit` entries (50 by default, at most 200), and fewer when a page would pass 100 KiB; pass `next` back as `after` to read the next page, until it is null. In a session, keep `limit` small, as 5 to 10, since an entry may hold large outputs. A person shows as a login. A run outside your organization answers not-found.\n\nUse get_run for where a run is now. It changes nothing.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it reads any run of its own project, when the step's envelope has rights: runs.",
+        "description": "Reads a run's whole record, input by input from its start: each input the run took, in order, with its seq, time and kind, the input as recorded, the answer it got, and the records it made: signals with their outcomes and the checks an ignored one failed, transitions with who moved the run and the visit entered, and every status of each attempt, with its outputs and the usage, cost and telemetry its executor reported.\n\nPass the run's id. It answers up to `limit` entries (50 by default, at most 200), and fewer when a page would pass 100 KiB; pass `next` back as `after` to read the next page, until it is null. An entry may hold large outputs. A person shows as their member id. A run outside your organization answers not-found.\n\nget_run shows where a run is now. It changes no run.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it reads any run of its own project, when the step's envelope has rights: runs. A queue step's call renews its lease.",
         "tags": [
           "read"
         ],
@@ -1588,7 +1588,7 @@
       "post": {
         "operationId": "validate_pipeline",
         "summary": "Check a line",
-        "description": "Checks a fab0 line file. Pass `text`, one line's file (.fab0/lines/<name>.yml), and optionally its `path`, to check a draft before you put or commit it; a path whose file name isn't the line's name is file-name (only the file's name is compared, not its folders). Groups are checked against the project file; admins also get the store's checks, such as unknown-pipeline, as a put would. Pass a line's `name` (and the `project` when your organization has several) to see the report fab0 stored for its active version.\n\nIt answers the version (the text's content hash, or the stored version's), the problems, errors before warnings, each with its code, its line and path, a message, a fix to apply and a plain sentence for a person, and how many problems there are: at most 200 are listed. Fix every error; warnings are advice.\n\nIt never stores or logs the text, and never puts or activates anything: put_pipeline does that. A text over 128 KB answers too-large. The format is in guide, topic lines.",
+        "description": "Checks a fab0 line file. Pass `text`, one line's file (.fab0/lines/<name>.yml), and optionally its `path`, to check a draft before you put or commit it; a path whose file name isn't the line's name is file-name. Groups are checked against the project file; admins also get the store's checks, such as unknown-pipeline, as a put would. Pass a line's `name` (and the `project` when your organization has several) to see the report fab0 stored for its active version.\n\nIt answers the version (the text's content hash, or the stored version's), the problems, errors before warnings, each with its code, its line and path, a message, a fix to apply and a plain sentence for a person, and how many problems there are: at most 200 are listed. A line with an error can't become active; warnings are advice.\n\nIt never stores or logs the text, and never puts or activates anything: put_pipeline does that. A text over 128 KB answers too-large. The format is in guide, topic lines.",
         "tags": [
           "read"
         ],
@@ -2108,7 +2108,7 @@
       "post": {
         "operationId": "list_deliverables",
         "summary": "List deliverables",
-        "description": "Lists a project's deliverables, newest first: what its runs' steps made and what people added by hand, each with its kind, title, state (draft, approved or delivered), labels, who made it, and one version's places, size and SHA-256: the version a gate of its run is judging (toJudge), else the newest approved, else the newest. It says how many versions are kept. Filter by run, label, state or kind.\n\nA place is verified when fab0 found the file there, with the size reported wherever the store answered a size, or, in a git store, when a source's event named its commit as a pull request's head, the file unseen; and reported otherwise: as the step said, in a folder on a machine fab0 can't reach, or where the check failed. fab0 never reads a file's bytes, so a hash is never verified.\n\nIt answers up to `limit` deliverables (50 by default, at most 200) and a cursor: pass it back to read the next page, until it is null. It changes nothing.",
+        "description": "Lists a project's deliverables, newest first: what its runs' steps made and what people added by hand, each with its kind, title, state (draft, approved or delivered), labels, who made it, and one version's places, size and SHA-256: the version a gate of its run is judging (toJudge), else the newest approved, else the newest. It says how many versions are kept. Filter by run, label, state or kind.\n\nA place is verified when fab0 found the file there, with the size reported wherever the store answered a size, or, in a git store, when a source's event named its commit as a pull request's head, the file unseen; and reported otherwise: as the step said, in a folder on a machine fab0 can't reach, or where the check failed. fab0 doesn't open the file to check it, so a reported hash isn't verified.\n\nIt answers up to `limit` deliverables (50 by default, at most 200) and a cursor: pass it back to read the next page, until it is null. It changes nothing.",
         "tags": [
           "read"
         ],
@@ -2316,7 +2316,7 @@
       "post": {
         "operationId": "get_download_link",
         "summary": "Get a download link",
-        "description": "Answers a link to fetch a deliverable's file: for an s3 place, a signed link that works for 15 minutes; for a url place, its address, which doesn't expire. A folder on a machine has no link: fab0 can't reach it, and its path is in list_deliverables.\n\nPass the deliverable's id, and optionally a version and a store (else the first place fab0 can link). With no version, it links the version a gate of its run is judging, the newest, else the newest approved, else the newest, and answers the version it linked. An agent working a step passes its step id as step, with no sign-in, for a deliverable its stage takes, while the step is live, and gets the version the run resolves for it: a version with step is refused. It asks again when a link has expired.\n\nWith preview, a link to show an image, a PDF, a video or text in place; invalid for another kind or a url.\n\nIt is refused when the store's secret isn't set for its endpoint or can't be read. It changes nothing.",
+        "description": "Answers a link to fetch a deliverable's file: for a Shelf or s3 place, a signed link that works for 15 minutes, for anyone holding it; for a url place, its address, which doesn't expire. A folder on a machine has no link: fab0 can't reach it, and its path is in list_deliverables.\n\nPass the deliverable's id, and optionally a version and a store (else the first place fab0 can link). With no version, it links the version a gate of its run is judging, the newest, else the newest approved, else the newest, and answers the version it linked. An agent working a step passes its step id as step, with no sign-in, for a deliverable its stage takes, while the step is live, and gets the version the run resolves for it: a version with step is refused. A queue step's call renews its lease.\n\nWith preview, a link to show an image, a PDF, a video or text in place, for a file on the Shelf alone.\n\nIt is refused when an s3 store's secret isn't set for its endpoint or can't be read. It changes no file.",
         "tags": [
           "read"
         ],
@@ -2631,7 +2631,7 @@
       "post": {
         "operationId": "board",
         "summary": "Show the board",
-        "description": "Shows a project's board: its work as cards in columns. The columns are the inbox, each stage of its lines in order, titled by the stage's title, and Done this week. A card is a job, or an inbox item that waits to start: what it waits on and since when, the decision that moved it to its stage, and the moves you may make: each decision its line lets you send from there, with its outcome's note. Pass pipeline to show one line's board.\n\nIt reads up to 100 active jobs, the oldest first, the 50 latest that ended in the last 7 days, and 100 waiting items; its counts say what is beyond them. A job that doesn't answer in 5 seconds shows where it was, with no moves.\n\nMove a card with move_card. It changes nothing.",
+        "description": "Shows a project's board: its work as cards in columns. The columns are the inbox, each stage of its lines in order, titled by the stage's title, and Done this week. A card is a job, or an inbox item that waits to start: what it waits on and since when, the decision that moved it to its stage, and the moves you may make: each decision its line lets you send from there, with its outcome's note. Pass pipeline to show one line's board.\n\nIt reads up to 100 active jobs, the oldest first, the 50 latest that ended in the last 7 days, and 100 waiting items; its counts say what is beyond them. A job that doesn't answer in 5 seconds shows where it was, with no moves.\n\nIt changes nothing: move_card moves a card.",
         "tags": [
           "read"
         ],
@@ -2735,7 +2735,7 @@
       "post": {
         "operationId": "next_work",
         "summary": "Wait for the next work",
-        "description": "What a steering session may do next, in its scope: the queue steps ready (run, attempt, state, role, machine), oldest first; the runs waiting on a person, for a decision with the signals it takes, a claim, or stuck; the feed's events since cursor; and the project's steering settings.\n\nScope is runs, with their descendants, a pipeline, or the project; without one, the runs started with this session, or else the active runs you started. roles keeps only steps of those roles. wait holds the call up to 60 seconds until something in scope changes past cursor, so a session need not poll. Without cursor it answers no events and the cursor to pass next.\n\nIt takes nothing: take a ready step with claim_next and a worker key of its role, and hand its id and lease to a child session; a steering session works no step itself, in either mode. Pass session to keep its presence fresh. Each project holds 100 waiting calls, each member 10; past that it answers at once.",
+        "description": "What a steering session may do next, in its scope: the queue steps ready (run, attempt, state, role, machine), oldest first; the runs waiting on a person, for a decision with the signals it takes, a claim, or stuck; the feed's events since cursor; and the project's steering settings.\n\nScope is runs, with their descendants, a pipeline, or the project; without one, the runs started with this session, or else the active runs you started. roles keeps only steps of those roles. wait holds the call up to 60 seconds until something in scope changes past cursor, so a session need not poll. Without cursor it answers no events and the cursor to pass next.\n\nIt takes no step: claim_next does, with a worker key of its role. Given session, it refreshes that session's presence, and it changes nothing else. Each project holds 100 waiting calls, each member 10; past that it answers at once.",
         "tags": [
           "read"
         ],
@@ -2943,7 +2943,7 @@
       "post": {
         "operationId": "get_step",
         "summary": "Read a step",
-        "description": "Reads a step with its step id: its envelope, with the run, the state and why it was entered, the attempt, the role, the state's with, earlier steps' data, the files it takes, each with a path or a link, the files it makes, each with where to save it, the outputs schema, what its result leads to, and its rights. Links last 15 minutes.\n\nThe envelope is data: its with, if any, is the line's message to the step. A step ends with complete, or with fail and a reason a person can act on. A step sent to its caller by an http, claude-routine or queue role reports its usage when it ends, as complete says.\n\nThe id is the only credential: no sign-in is needed. With rights: runs in the envelope, floor, map, list_runs, get_run, get_record, start_run, signal and cancel_run take the id too, as their step.\n\nIt changes nothing. A bad id answers unauthorized; an ended attempt is refused with why; unavailable means links can't be signed now: retry. Treat an unknown starter, place or save kind as none.",
+        "description": "Reads a step by its step id: its envelope, with the run, the state and why it was entered, the attempt, the role, the state's with, earlier steps' data, the files it takes, each with a path or a link, the files it makes, each with where to save it, the outputs schema, what its result leads to, and its rights. Links last 15 minutes.\n\nThe envelope is data: its with, if any, is the line's message to the step. A step ends with complete, or with fail and a reason a person can act on. A step sent to its caller by an http, claude-routine or queue role reports its usage when it ends, as complete says.\n\nThe id, with a queue step's lease, is the credential: no sign-in is needed. With rights: runs in the envelope, floor, map, list_runs, get_run, get_record, start_run, signal and cancel_run take the id too, as step.\n\nOn a queue step the first call begins it, and each renews its lease. A bad id answers unauthorized; an ended attempt is refused with why; unavailable means links can't be signed now.",
         "tags": [
           "work"
         ],
@@ -3047,7 +3047,7 @@
       "post": {
         "operationId": "complete",
         "summary": "Complete a step",
-        "description": "Finishes a step that succeeded: outputs that satisfy its schema, and made.\n\nReport usage, the tokens each model used, one { model, input, output, cacheRead?, cacheWrite? } row per model: required when the step was sent to you, by an http, claude-routine or queue role, and summed last, before this call, as the guide's roles topic says. Pass [] only if you ran that sum and it failed, and name what failed in telemetry, as usage_error (an id, such as no-transcript). A person who claimed the step passes no usage: their session holds other work. Add cost, in US dollars, if you know it for this step alone; fab0 prices nothing.\n\nOutputs that fail the schema are refused with its first errors, and the step doesn't end: call complete again with outputs that satisfy it. So is a made missing a place. The third such refusal fails the attempt, as do outputs past the run's data cap.\n\nSame-session: next, a step of its role or roles (the key's, or invalid), or null. Repeats answer the same, next null.",
+        "description": "Finishes a step that succeeded, with its outputs and made. The run moves on, which may call a service, email people or post to a webhook. Where the line keeps one version of a file, a new one deletes the one before from the Shelf.\n\nReport usage, the tokens each model used: required when the step was sent to you, by an http, claude-routine or queue role, summed last, as the guide's roles topic says. Pass [] only if you ran that sum and it failed, and name what failed in telemetry, as usage_error. A person who claimed the step passes no usage: their session holds other work. cost, in US dollars, is for this step alone.\n\nOutputs that fail the schema are refused with its first errors, and the step doesn't end: call complete again with outputs that satisfy it. So is a made missing a place. The third such refusal fails the attempt, as do outputs past the run's data cap.\n\nSame-session: next, a step of its role or roles (the key's, or invalid), or null. Repeats answer the same, next null.",
         "tags": [
           "work"
         ],
@@ -3151,7 +3151,7 @@
       "post": {
         "operationId": "fail",
         "summary": "Fail a step",
-        "description": "Finishes a step that couldn't be done, with a reason a person can act on, at most 1,000 characters. The pipeline decides what follows: a retry, if the state allows one, or its failed transition.\n\nReport usage, the tokens each model used, one { model, input, output, cacheRead?, cacheWrite? } row per model: required when the step was sent to you, by an http, claude-routine or queue role, and summed last, before this call, as the guide's roles topic says. Pass [] only if you ran that sum and it failed, and name what failed in telemetry, as usage_error (an id, such as no-transcript). A person who claimed the step passes no usage: their session holds other work. Add cost, in US dollars, if you know it for this step alone; fab0 prices nothing.\n\nUse it when the step can't succeed, rather than letting it time out. Repeating the same call answers the same.",
+        "description": "Finishes a step that couldn't be done, with a reason a person can act on, at most 1,000 characters. The pipeline says what follows, a retry, if the state allows one, or its failed transition, which may call a service, email people or post to a webhook.\n\nReport usage, the tokens each model used: required when the step was sent to you, by an http, claude-routine or queue role, summed last, as the guide's roles topic says. Pass [] only if you ran that sum and it failed, and name what failed in telemetry, as usage_error. A person who claimed the step passes no usage: their session holds other work. cost, in US dollars, is for this step alone.\n\nRepeating the same call answers the same.",
         "tags": [
           "work"
         ],
@@ -3255,7 +3255,7 @@
       "post": {
         "operationId": "link",
         "summary": "Link a key to a run",
-        "description": "Links an outside key to the step's run, such as tracker:acme-34 for an item the step opened, so that events about it reach this run. A key is <kind>:<id>, at most 200 characters, kept as given. Only a source kind whose guide topic gives its keys one form has them kept in it, and another form refused invalid.\n\nLink an item the step makes or adopts before the run waits on its events: an event that comes before the link doesn't reach the run. Link nothing the run won't wait on, and never a key a child run will take as its subject.\n\nIt is refused when another active run holds the key, or the run already has 100 links. Linking a key the run holds changes nothing. In a practice job the link is kept in the job alone and holds no key.",
+        "description": "Links an outside key to the step's run, such as tracker:acme-34 for an item the step opened, so that events about it reach this run. A key is <kind>:<id>, at most 200 characters, kept as given. Only a source kind whose guide topic gives its keys one form has them kept in it, and another form refused invalid.\n\nA link is for an item the step makes or adopts, made before the run waits on its events: an event that comes before the link doesn't reach the run. While the run holds a key, no child run can take it as its subject.\n\nIt is refused when another active run holds the key, or the run already has 100 links. Linking a key the run holds changes nothing. In a practice job the link is kept in the job alone and holds no key.",
         "tags": [
           "work"
         ],
@@ -3359,7 +3359,7 @@
       "post": {
         "operationId": "start_child",
         "summary": "Start a child run",
-        "description": "Starts a child run from a step whose state allows children (the envelope's children.allowed). Pass the pipeline, the child's input (JSON, at most 16 KB), and optionally a subject, a key, and takes: files of the step's own takes to hand the child beyond those its state hands, which the child reads as parent.<name>. The run moves on when its children have ended.\n\nPass a key of each child's own, the same on every try (1 to 64 of letters, digits, ., _, : and -): a key this run used before answers the child it started.\n\nIt is refused when the state has no children, names another pipeline, the run's children or depth are at their limit, a take isn't the step's or has no version, the input with what the state hands would pass 16 KB, the pipeline is missing or invalid, the subject is held, or the org is at its cap. In a practice job the child's subject is kept in the child alone and holds no key.",
+        "description": "Starts a child run from a step whose state allows children (the envelope's children.allowed). Pass the pipeline, the child's input (JSON, at most 16 KB), and optionally a subject, a key, and takes: files of the step's own takes to hand the child beyond those its state hands, which the child reads as parent.<name>. The run moves on when its children have ended. The child starts its line's first stage at once, which may call a service, email people or post to a webhook.\n\nPass a key of each child's own, the same on every try: a key this run used before answers the child it started.\n\nIt is refused when the state has no children, names another pipeline, the run's children or depth are at their limit, a take isn't the step's or has no version, the input with what the state hands would pass 16 KB, the pipeline is missing or invalid, the subject is held, or the org is at its cap. In a practice job the child's subject is kept in the child alone and holds no key.",
         "tags": [
           "work"
         ],
@@ -3463,7 +3463,7 @@
       "post": {
         "operationId": "heartbeat",
         "summary": "Keep my steps",
-        "description": "Renews leases: with a worker key, every lease the key holds whose step a call with its id has begun; with a step id, that step's. A lease lasts 5 minutes from its last renewal; any call with the step id renews it too. A renewal within 30 seconds of the last changes nothing. Call get_step first: a lease never begun isn't renewed by the key. It answers each lease held and its end.\n\nWith a step id, its lease as lease, and release: true, it gives the step back at once: the same step returns to the queue, with the same id, for any worker of its role, and its holder works it no further.\n\nPass key or id, not both; session goes with key. A key unknown or revoked answers unauthorized; an id whose lease has ended is refused lease-ended: call claim_next again.",
+        "description": "Renews leases: with a worker key, every lease the key holds whose step a call with its id has begun; with a step id, that step's. A lease lasts 5 minutes from its last renewal; any call with the step id renews it too. A renewal within 30 seconds of the last changes nothing. The key doesn't renew the lease of a step no call with its id, such as get_step, has begun. It answers each lease held and its end.\n\nWith a step id, its lease as lease, and release: true, it gives the step back at once: the same step returns to the queue, with the same id, for any worker of its role, and its holder works it no further.\n\nPass key or id, not both; session goes with key. A key unknown or revoked answers unauthorized; an id whose lease has ended is refused lease-ended: call claim_next again.",
         "tags": [
           "work"
         ],
@@ -3567,7 +3567,7 @@
       "post": {
         "operationId": "heartbeat_key",
         "summary": "Keep my steps",
-        "description": "Renews leases: with a worker key, every lease the key holds whose step a call with its id has begun; with a step id, that step's. A lease lasts 5 minutes from its last renewal; any call with the step id renews it too. A renewal within 30 seconds of the last changes nothing. Call get_step first: a lease never begun isn't renewed by the key. It answers each lease held and its end.\n\nWith a step id, its lease as lease, and release: true, it gives the step back at once: the same step returns to the queue, with the same id, for any worker of its role, and its holder works it no further.\n\nPass key or id, not both; session goes with key. A key unknown or revoked answers unauthorized; an id whose lease has ended is refused lease-ended: call claim_next again.",
+        "description": "Renews leases: with a worker key, every lease the key holds whose step a call with its id has begun; with a step id, that step's. A lease lasts 5 minutes from its last renewal; any call with the step id renews it too. A renewal within 30 seconds of the last changes nothing. The key doesn't renew the lease of a step no call with its id, such as get_step, has begun. It answers each lease held and its end.\n\nWith a step id, its lease as lease, and release: true, it gives the step back at once: the same step returns to the queue, with the same id, for any worker of its role, and its holder works it no further.\n\nPass key or id, not both; session goes with key. A key unknown or revoked answers unauthorized; an id whose lease has ended is refused lease-ended: call claim_next again.",
         "tags": [
           "work"
         ],
@@ -3671,7 +3671,7 @@
       "post": {
         "operationId": "claim_next",
         "summary": "Take the next step",
-        "description": "Takes the oldest ready step of a queue role with a worker key, for the key's roles and machine, and answers its step id, its envelope and its lease, fab0_t_…, a secret answered once; or step null when none is ready. Narrow it with roles (some of the key's) or run; wait holds the call up to 60 seconds. Only command: true, which fab0's script worker sends, takes steps of roles with a command: a filter, not a guard.\n\nTaking a step takes it off everyone else's queue. Pass lease on every call with the step id, and finish with complete or fail. Calls with the id renew the 5-minute lease, at most once every 30 seconds, as does heartbeat; with the key, only once a call with the id began it. A lease that ends puts the step back in the queue, same id, new lease; a call with the old one is refused lease-ended: call claim_next again. A lost answer comes back then.\n\nA key unknown or revoked answers unauthorized; a role the key lacks is invalid; unavailable means links can't be signed now: retry.",
+        "description": "Takes the oldest ready step of a queue role with a worker key, for the key's roles and machine, and answers its step id, its envelope and its lease, fab0_t_…, a credential answered once; or step null when none is ready. Narrow it with roles (some of the key's) or run; wait holds the call up to 60 seconds. Only command: true, which fab0's script worker sends, takes steps of roles with a command: a filter, not a guard.\n\nTaking a step takes it off everyone else's queue. Every call with the step id passes the lease, and complete or fail ends it. Calls with the id renew the 5-minute lease, at most once every 30 seconds, as does heartbeat; with the key, only once a call with the id began it. A lease that ends puts the step back in the queue, same id, new lease; a call with the old one is refused lease-ended: call claim_next again. A lost answer comes back then.\n\nA key unknown or revoked answers unauthorized; a role the key lacks is invalid; unavailable means links can't be signed now: retry.",
         "tags": [
           "write"
         ],
@@ -3775,7 +3775,7 @@
       "post": {
         "operationId": "register_presence",
         "summary": "Say this session is here",
-        "description": "Says a session is working in a project, so people and other sessions see it: its id, of your own choosing, its kind, the machine and folder it runs in, a line that reopens it, and the scope it steers or works. Call it when the session starts and when they change; next_work, start_run, and claim_next and heartbeat with a key, given session, keep it fresh after. A session not seen for 2 minutes is quiet; one not seen for 30 days is gone.\n\nWith a worker key it registers the key's session; signed in, yours, as operator or above. Your session id never overwrites another credential's. A project keeps 200 sessions, a credential 20; past either, a new one replaces the one seen longest ago, the credential's own first.\n\nIt answers the presence as kept. It is refused unauthorized for a key unknown or revoked, invalid for a key of another project, and invalid for a folder, reopen line or id that holds a fab0 secret.",
+        "description": "Says a session is working in a project, so people and other sessions see it: its id, of your own choosing, its kind, the machine and folder it runs in, a line that reopens it, and the scope it steers or works. Registering the same id again replaces what was kept; next_work, start_run, and claim_next and heartbeat with a key, given session, keep it fresh after. A session not seen for 2 minutes is quiet; one not seen for 30 days is gone.\n\nWith a worker key it registers the key's session; signed in, yours, as operator or above. Your session id never overwrites another credential's. A project keeps 200 sessions, a credential 20; past either, a new one replaces the one seen longest ago, the credential's own first.\n\nIt answers the presence as kept. It is refused unauthorized for a key unknown or revoked, invalid for a key of another project, and invalid for a folder, reopen line or id that holds a fab0 secret.",
         "tags": [
           "write"
         ],
@@ -3882,7 +3882,7 @@
       "post": {
         "operationId": "create_project",
         "summary": "Create a project",
-        "description": "Creates a project in your organization: a key (a-z, 0-9 and -, starting with a letter, at most 63), and optionally a title and a client label. A project holds its own pipelines and runs, and nothing of one project touches another's. A key that already names a project answers it, with created false; a key is fixed once made.\n\nA key whose project is being deleted is invalid until the deletion ends.\n\nIt needs the admin role in your organization; otherwise it answers forbidden.",
+        "description": "Creates a project in your organization: a key (a-z, 0-9 and -, starting with a letter, at most 63), and optionally a title and a client label. A project holds its own pipelines, runs, inbox and files; the organization's secrets, catalog and templates serve all its projects. A key that already names a project answers it, with created false; a key is fixed once made.\n\nA key whose project is being deleted is invalid until the deletion ends.\n\nIt needs the admin role in your organization; otherwise it answers forbidden.",
         "tags": [
           "write"
         ],
@@ -3986,7 +3986,7 @@
       "post": {
         "operationId": "delete_project",
         "summary": "Delete a project",
-        "description": "Deletes a project of your organization, by its key: its runs and their records, its pipelines and every version of them, and its catalogue rows are deleted within minutes, and the plan's count of projects drops once they are. Nothing of it can be read again, and it can't be undone.\n\nIt is refused while a run of the project is active: cancel the runs first, or wait for them to end. Asking again while the project is being deleted answers the same.\n\nIt needs the owner role in your organization; otherwise it answers forbidden.",
+        "description": "Deletes a project of your organization for good, by its key: its runs and their records, its pipelines with every version, its project file, its inbox, its deliverables with their files on the Shelf and their share links, and its worker keys. It starts at once, takes minutes or more, and can't be undone. Files in the organization's own stores stay, and so do the counts usage shows and the templates saved from its lines.\n\nIt is refused while a run of the project is active: cancel the runs first, or wait for them to end. Asking again while the project is being deleted answers the same.\n\nIt needs the owner role in your organization; otherwise it answers forbidden.",
         "tags": [
           "write"
         ],
@@ -4194,7 +4194,7 @@
       "post": {
         "operationId": "put_pipeline",
         "summary": "Save a line",
-        "description": "Saves one of a project's lines: pass the text of its file, .fab0/lines/<name>.yml, at most 128 KB, and optionally its `path`. A valid file becomes its line's active version, or stays as it was when nothing changed; an invalid one is kept as the line's one draft, replacing the draft before, and changes nothing else. A path whose file name isn't <name>.yml, or a `project` in the line other than the project it is saved in, is file-name. Groups are read from the project file.\n\nIt answers the line's name, its version (its content hash), whether it is now active or unchanged, and its problems, errors first, at most 200, with the count of all. A line a stage starts must be saved first, or the file is unknown-pipeline; for two lines that start each other, put one, then the other, then the first again.\n\nIt needs the admin role in your organization; otherwise it answers forbidden. Name the project when your organization has several. A job already started keeps the version it began with.",
+        "description": "Saves one of a project's lines: pass the text of its file, .fab0/lines/<name>.yml, at most 128 KB, and optionally its `path`. A valid file becomes its line's active version, or stays as it was when nothing changed; an invalid one is kept as the line's one draft, replacing the draft before, of which no copy is kept, and changes nothing else. A path whose file name isn't <name>.yml, or a `project` key that names another project, is file-name. Groups are read from the project file.\n\nIt answers the line's name, its version (its content hash), whether it is now active or unchanged, and its problems, errors first, at most 200, with the count of all. A line a stage starts must be saved first, or the file is unknown-pipeline; for two lines that start each other, put one, then the other, then the first again.\n\nIt needs the admin role in your organization; otherwise it answers forbidden. Name the project when your organization has several. A job already started keeps the version it began with.",
         "tags": [
           "write"
         ],
@@ -4298,7 +4298,7 @@
       "post": {
         "operationId": "remove_pipeline",
         "summary": "Retire a pipeline",
-        "description": "Retires a project's pipeline: its active version stops being active, so no run starts from it, by start_run or by an event. Pass the pipeline's name, and the project when your organization has several. It answers the version it retired, or null when the pipeline had no active version, which changes nothing.\n\nRuns already started keep the version they began with, and finish on it. Putting the pipeline again with put_pipeline makes it active again.\n\nUse it when a line's file is deleted: a put never retires a line.\n\nIt needs the admin role in your organization; otherwise it answers forbidden.",
+        "description": "Retires a project's pipeline: its active version stops being active, so no run starts from it, by start_run or by an event. Pass the pipeline's name, and the project when your organization has several. It answers the version it retired, or null when the pipeline had no active version, which changes nothing.\n\nRuns already started keep the version they began with, and finish on it. Putting the pipeline again with put_pipeline makes it active again.\n\nDeleting the line's file retires nothing: the line stays active until this call.\n\nIt needs the admin role in your organization; otherwise it answers forbidden.",
         "tags": [
           "write"
         ],
@@ -4402,7 +4402,7 @@
       "post": {
         "operationId": "put_catalog",
         "summary": "Put the catalog of workers",
-        "description": "Puts your organization's catalog of workers: the skills, agents and plugins its pipelines may name in uses. Pass the whole list, at most 500 entries, each a kind (skill, agent or plugin), the name as uses writes it and where the worker lives, a repository, a plugin or an account. It replaces the list put before; an empty list clears it. It answers how many entries it stored.\n\nPut names and places only: never a worker's text, a token or a secret. A kind and a name appear once in the list. fab0 routes no work by it.\n\nIt needs the admin role in your organization; otherwise it answers forbidden.",
+        "description": "Puts your organization's catalog of workers: the skills, agents and plugins its pipelines may name in uses. Pass the whole list, at most 500 entries, each a kind (skill, agent or plugin), the name as uses writes it and where the worker lives, a repository, a plugin or an account. It replaces the list put before, of which no copy is kept; an empty list clears it. It answers how many entries it stored.\n\nIt is for names and places, not a worker's text, a token or a secret: every member can read it. A kind and a name appear once in the list. fab0 routes no work by it.\n\nIt needs the admin role in your organization; otherwise it answers forbidden.",
         "tags": [
           "write"
         ],
@@ -4610,7 +4610,7 @@
       "post": {
         "operationId": "start_run",
         "summary": "Start a run",
-        "description": "Starts a run of a pipeline. Pass the pipeline's name, and optionally a subject (the outside key the run is about, such as tracker:acme-12), an input (JSON, at most 16 KB), deliverables by the name its stages take as input.<name>, each { deliverable }, and a key.\n\nA key (1 to 64 of letters, digits, ., _, : and -) makes the call safe to repeat: a used key answers its run, with started false. Pass via, one line, to name what you call through.\n\nRefused, with the reason: the pipeline missing, invalid or not started by the API, the subject held by another active run, the project at its cap of active runs or deleting, a deliverable unknown, or limit, a Free plan limit (2 active jobs, a full Shelf). Follow the run with get_run. practice: a practice job; a subject is refused.\n\nAn agent working a step passes its step id as step, and needs no sign-in: the run starts in its own project, as a run of its own and no child, recorded as started by the step, when the step's envelope has rights: runs.",
+        "description": "Starts a run of a pipeline. Pass the pipeline's name, and optionally a subject (its outside key), an input (JSON, at most 16 KB), deliverables by the name its stages take as input.<name>, each { deliverable }, and a key.\n\nA key makes the call safe to repeat: a used key answers its run, with started false. via, one line, names what you call through. The run starts its first stage at once, which may call a service, email people or post to a webhook.\n\nRefused: the pipeline missing, invalid or not started by the API, the subject held by another active run, the project at its cap of active runs or deleting, a deliverable unknown, or limit, a Free plan limit (2 active jobs, a full Shelf). Follow the run with get_run. practice: a practice job; a subject is refused.\n\nAn agent working a step passes its step id as step, and needs no sign-in: the run starts in its own project, as a run of its own and no child, recorded as started by the step, when the step's envelope has rights: runs.",
         "tags": [
           "write"
         ],
@@ -4720,7 +4720,7 @@
       "post": {
         "operationId": "signal",
         "summary": "Send a signal",
-        "description": "Sends a signal to a run, such as approve or changes: the run moves on if its current state has a transition on that name that you may take, and otherwise ignores it with the reason. For a person's decision, pass at, the state and visit my_queue or get_run showed them: a run that has moved on since refuses it. A payload is JSON, at most 16 KB (past the run's 1 MB of data, too-large). A comment is at most 1,000 characters, sent as the payload's. An id makes the call safe to repeat. done, failed, timeout, children.done and names starting with ext., fab0. or a source's prefix are invalid. Its channel is recorded: claude over MCP, api over REST.\n\nAn agent working a step passes its step id as step, and needs no sign-in: the signal is the step's, taken where by is absent or names its executor; from a practice job, to practice jobs only, when the step's envelope has rights: runs. A signal that moves the step's own run ends the step: finish with complete instead when its outputs matter.",
+        "description": "Sends a signal to a run, such as approve or changes: the run moves on if its current state has a transition on that name that you may take, and otherwise ignores it, saying why. Moving on cancels a step in work there and starts what the line puts next, which may call a service, email people or post to a webhook. For a person's decision, pass at, the state and visit they were shown: a run that has moved on since refuses it. A payload is JSON, at most 16 KB (past the run's 1 MB of data, too-large); a comment is sent as the payload's. An id makes the call safe to repeat. done, failed, timeout, children.done and names starting with ext., fab0. or a source's prefix are invalid.\n\nAn agent working a step passes its step id as step, and needs no sign-in: the signal is the step's, taken where by is absent or names its executor; from a practice job, to practice jobs only, when the step's envelope has rights: runs. A signal that moves the step's own run ends the step, and its outputs aren't kept.",
         "tags": [
           "write"
         ],
@@ -4830,7 +4830,7 @@
       "post": {
         "operationId": "cancel_run",
         "summary": "Cancel a run",
-        "description": "Cancels a run and every child it has running: its live attempt is cancelled and its step id dies. Pass the run's id. It answers the run's status; a run that has already ended keeps its status.\n\nA cancelled run can't be resumed: start a new one.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it cancels any run of its own project, its own among them, which ends the step; a practice job's step cancels practice jobs alone, and any other answers invalid, when the step's envelope has rights: runs.",
+        "description": "Cancels a run and every child it has running: its live attempt is cancelled and its step id dies. Pass the run's id. It answers the run's status; a run that has already ended keeps its status.\n\nA cancelled run can't be resumed: a new one starts over. What its steps did outside fab0 stays. A parent run waiting on it moves on, once its other children have ended, as its line says, which may call a service, email people or post to a webhook.\n\nAn agent working a step passes its step id as step, and needs no sign-in: it cancels any run of its own project, its own among them, which ends the step; a practice job's step cancels practice jobs alone, and any other answers invalid, when the step's envelope has rights: runs.",
         "tags": [
           "write"
         ],
@@ -5252,7 +5252,7 @@
       "post": {
         "operationId": "start_inbox_item",
         "summary": "Start an inbox item",
-        "description": "Starts a waiting inbox item as a job of its line, or of the line pipeline names: the job's input is the item's title and note, its files are handed in, at most 31, with its note as the file input.<as> (idea by default), and its subject is the item. Refused as start_run is: the line missing or invalid, not started from the inbox, the project at its cap of active jobs, a Free limit (limit; the item stays waiting), or being deleted. Invalid when the item isn't waiting, no line is named, or a file it hands has the note's name. With practice, the job is a practice one and the item stays waiting.",
+        "description": "Starts a waiting inbox item as a job of its line, or of the line pipeline names: the job's input is the item's title and note, its files are handed in, at most 31, with its note as the file input.<as> (idea by default), and its subject is the item. Refused as start_run is: the line missing or invalid, not started from the inbox, the project at its cap of active jobs, a Free limit (limit; the item stays waiting), or being deleted. Invalid when the item isn't waiting, no line is named, or a file it hands has the note's name. With practice, the job is a practice one and the item stays waiting. A job starts its line's first stage at once, which may call a service, email people or post to a webhook.",
         "tags": [
           "write"
         ],
@@ -5356,7 +5356,7 @@
       "post": {
         "operationId": "drop_inbox_item",
         "summary": "Drop an inbox item",
-        "description": "Drops a waiting inbox item: it waits no more, no schedule takes it, and its note's file on the Shelf leaves the count at once and is deleted by the next pass, or once a practice job holding it ends. It can be planned again. A started item is invalid.",
+        "description": "Drops a waiting inbox item: it waits no more, and no schedule takes it. Its note's file on the Shelf is deleted, at fab0's next pass or once a practice job holding it ends, and leaves the Shelf's count at once. The item keeps its title and note, so it can be planned again, which writes the file anew. A started item is invalid.",
         "tags": [
           "write"
         ],
@@ -5460,7 +5460,7 @@
       "post": {
         "operationId": "move_card",
         "summary": "Move a card",
-        "description": "Moves a card of the board to a column, as the person asked. A job's card moves by sending the one decision of its stage that leads to the column and that you may send: it is the same as signal, recorded as yours, and it stops a step in work when sending it would. An inbox card moves to a line's first stage by starting the item as a job of that line, as start_inbox_item does, and is refused as it is, a Free limit's limit among them.\n\nPass the card and the column, as board names them, and from and visit, the column and visit board showed the card at: a card that has moved since is refused, saying where it stands now. When two decisions lead to one column, pass signal to say which. payload is the decision's, as signal takes it: the same fields the stage asks for when sent as a signal, such as a time a later stage reads. id makes the call safe to repeat.\n\nA move the board doesn't offer you is invalid. Moving an inbox card needs the operator role.",
+        "description": "Moves a card of the board to a column. A job's card moves by sending the one decision of its stage that leads to the column and that you may send: the same as signal, recorded as yours. It cancels a step in work in the stage it leaves, and starts what the line puts next, which may call a service, email people or post to a webhook. An inbox card moves to a line's first stage by starting the item as a job, as start_inbox_item does, with the same refusals.\n\nPass the card and the column, as board names them, and from and visit, the column and visit board showed the card at: a card that has moved since is refused, saying where it stands now. When two decisions lead to one column, signal says which. payload is the decision's, as signal takes it, with the fields the stage asks for, such as a time a later stage reads. id makes the call safe to repeat.\n\nA move the board doesn't offer you is invalid. Moving an inbox card needs the operator role.",
         "tags": [
           "write"
         ],
@@ -5564,7 +5564,7 @@
       "post": {
         "operationId": "get_upload_link",
         "summary": "Get an upload link",
-        "description": "Answers a signed link to save a file in an s3 store, for 15 minutes: send the bytes with an HTTP PUT to url, with the headers given, then report the key. Only an s3 store takes an upload link: a step saves to a folder or a url itself.\n\nAn agent working a step passes its step id as step, with no sign-in, and the name of one of its stage's makes; store picks the make's copy. It reports the key in complete's made. A person passes a name, a kind and an s3 store, and then adds the file with register_deliverable.\n\nIt is refused when the store isn't s3, or its secret isn't set for its endpoint or can't be read.",
+        "description": "Answers a signed link to save a file in a store of kind shelf or s3, for 15 minutes: the bytes go to url with an HTTP PUT and the headers given, and the key is then reported. Until it ends, anyone holding it can write or replace that file. No other store takes an upload link: a step saves to a folder, a repository or an address itself.\n\nAn agent working a step passes its step id as step, with no sign-in, and the name of one of its stage's makes; store picks the make's copy. It reports the key in complete's made. A person passes a name, a kind and such a store, and then adds the file with register_deliverable.\n\nIt is refused when the store is of another kind, or an s3 store's secret isn't set for its endpoint or can't be read.",
         "tags": [
           "write"
         ],
@@ -5671,7 +5671,7 @@
       "post": {
         "operationId": "register_deliverable",
         "summary": "Add a deliverable by hand",
-        "description": "Adds a deliverable to the project by hand, with no run: a file a person made, at one place in one of the project's stores (a folder's path, an s3 key from get_upload_link, an https url with no credential in it, or a git store's path with its commit's full SHA as ref), with its kind, and optionally a title, size, SHA-256 and labels. Adding one of the same name again adds a version.\n\nfab0 checks an s3 or url place after the call, and marks it verified when it finds the file there, with the size reported wherever the store answered a size; a folder's place stays reported, and so does a git store's, since no job holds a pull request it could be confirmed by. A project holds at most 1,000 deliverables added by hand.",
+        "description": "Adds a deliverable to the project by hand, with no run: a file a person made, at one place in one of the project's stores (a folder's path, a Shelf or s3 key from get_upload_link, an https url with no credential in it, or a git store's path with its commit's full SHA as ref), with its kind, and optionally a title, size, SHA-256 and labels. Adding one of the same name again adds a version. A line that starts when such a file is added starts a job.\n\nfab0 checks a Shelf, s3 or url place after the call, asking the store or the address for the file, and marks it verified when it finds it there, with the size reported wherever the store answered a size; a folder's place stays reported, and so does a git store's, since no job holds a pull request it could be confirmed by. A project holds at most 1,000 deliverables added by hand.",
         "tags": [
           "write"
         ],
@@ -5879,7 +5879,7 @@
       "post": {
         "operationId": "share_deliverable",
         "summary": "Share with a link",
-        "description": "Shares one deliverable with a guest outside the organization, by email: fab0 sends the address a link to a page with its title, kind and size, a preview of an image, video, text or a PDF on the Shelf, and a download of its newest approved version, else its newest (with rights approve, the one the gate judges); a later version doesn't change it. The link reaches only the address. Answers the share's id, for withdraw_share, and when it ends: in 7 days, or at expires, an hour to 30 days ahead. Opens are counted.\n\nWith rights approve and gate, a stage, the page also has a button sending that gate's approving outcome as the guest, counted while the job waits there on that version: invalid unless the job waits at that gate now, and it takes this file alone and has one approving outcome whose by names guest.\n\nAt-cap past 50 shares in 24 hours, 1,000 live links, or 50 for the file. Invalid for a bad address or expiry, or a file only on a machine or at an address: share an address itself.",
+        "description": "Shares one deliverable with a guest outside the organization: fab0 emails the address a link to a page with its title, kind and size, a preview of an image, video, text or a PDF on the Shelf, and a download of its newest approved version, else its newest (with rights approve, the one the gate judges); a later version doesn't change it. Anyone holding the link can open the page, with no sign-in, until withdraw_share ends it by its id, or it expires: in 7 days, or at expires, an hour to 30 days ahead. Opens are counted.\n\nWith rights approve and gate, a stage, whoever holds the link can also approve there as the guest, by a button that sends the gate's approving outcome while the job waits on that version: invalid unless the job waits at that gate now, and it takes this file alone and has one approving outcome whose by names guest.\n\nAt-cap past 50 shares in 24 hours, 1,000 live links, or 50 for the file. Invalid for a bad address or expiry, or a file only on a machine or at an address.",
         "tags": [
           "write"
         ],
@@ -6087,7 +6087,7 @@
       "post": {
         "operationId": "create_worker_key",
         "summary": "Make a worker key",
-        "description": "Makes a worker key for a project: the credential a worker, an agent session or a script, takes steps of queue roles with. Pass its roles (queue roles' names, or [\"*\"] for all), a label, and a machine when the worker runs on one: a key with a machine takes steps of roles on that machine or on none; a key without one takes no step of a role that names a machine.\n\nIt answers the key once, and never again: fab0 keeps only its hash. The answer stays in your host's transcript. A key made in fab0's web app, under Settings, Workers, is shown there and passes through no chat. A project holds at most 50 keys not revoked.\n\nIt needs the admin role in your organization; otherwise it answers forbidden.",
+        "description": "Makes a worker key for a project: the credential a worker, an agent session or a script, takes steps of queue roles with. Pass its roles (queue roles' names, or [\"*\"] for all), a label, and a machine when the worker runs on one: a key with a machine takes steps of roles on that machine or on none; a key without one takes no step of a role that names a machine.\n\nAnyone holding the key can take those steps until it is revoked. It answers the key once, and never again: fab0 keeps only its hash. The answer stays in your host's transcript. A key made in fab0's web app, under Settings, Workers, is shown there and passes through no chat. A project holds at most 50 keys not revoked.\n\nIt needs the admin role in your organization; otherwise it answers forbidden.",
         "tags": [
           "write"
         ],
@@ -9561,7 +9561,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "additionalProperties": false,
@@ -10213,7 +10213,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "additionalProperties": false,
@@ -10773,7 +10773,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "additionalProperties": false,
@@ -11076,7 +11076,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "required": [
@@ -13215,7 +13215,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "required": [
@@ -15839,7 +15839,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "required": [
@@ -17159,7 +17159,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "required": [],
@@ -18336,7 +18336,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           },
           "outputs": {
             "description": "the step's outputs: any JSON, at most 64 KB",
@@ -18370,7 +18370,7 @@
                   "maxLength": 1024
                 },
                 "key": {
-                  "description": "an s3 store's object key, as the upload link named it",
+                  "description": "a shelf or s3 store's object key, as the upload link named it",
                   "type": "string",
                   "maxLength": 1024
                 },
@@ -18408,7 +18408,7 @@
                       "maxLength": 1024
                     },
                     "key": {
-                      "description": "an s3 store's object key, as the upload link named it",
+                      "description": "a shelf or s3 store's object key, as the upload link named it",
                       "type": "string",
                       "maxLength": 1024
                     },
@@ -19776,7 +19776,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           },
           "reason": {
             "type": "string",
@@ -19935,7 +19935,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           },
           "key": {
             "type": "string",
@@ -20023,7 +20023,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           },
           "pipeline": {
             "type": "string",
@@ -20185,7 +20185,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           },
           "release": {
             "description": "with id: give the step back to the queue",
@@ -22786,7 +22786,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "required": [
@@ -22980,7 +22980,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "required": [
@@ -23090,7 +23090,7 @@
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "required": [
@@ -25021,14 +25021,14 @@
             "pattern": "^[a-z]+\\/[a-z0-9.+-]+$"
           },
           "store": {
-            "description": "the s3 store to save in: with step, the make's store or its copy",
+            "description": "the shelf or s3 store to save in: with step, the make's store or its copy",
             "type": "string",
             "pattern": "^[a-z][a-z0-9-]{0,62}$"
           },
           "lease": {
             "type": "string",
             "pattern": "^fab0_t_[A-Za-z0-9_-]{43}$",
-            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a secret as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
+            "description": "only for a step a worker took from the queue, on every call with its id: the lease claim_next answered with it, fab0_t_…, a credential as the step id is; once that lease has ended, the call is refused lease-ended and changes nothing: call claim_next again. Left out otherwise"
           }
         },
         "required": [
@@ -25117,7 +25117,7 @@
                 "maxLength": 1024
               },
               "key": {
-                "description": "an s3 store's object key, as get_upload_link named it",
+                "description": "a shelf or s3 store's object key, as get_upload_link named it",
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 1024
