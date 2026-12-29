@@ -1,0 +1,19 @@
+name: Check a Faboo catalogue
+description: Checks every line under lines/ against Faboo's format, and that lines/index.json is current.
+inputs:
+  path:
+    description: The folder that holds lines/. The repository's root unless you say otherwise.
+    default: "."
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version: 24
+    - shell: bash
+      env:
+        HERE: ${{ github.action_path }}
+        CATALOGUE: ${{ inputs.path }}
+      run: |
+        npm ci --prefix "$HERE" --ignore-scripts --no-audit --no-fund
+        node "$HERE/check.mjs" "$CATALOGUE"

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.faboo.dev/settings.v1.json",
+  "type": "object",
+  "properties": {
+    "line": {
+      "description": "the line's id in this project, which Faboo gives at the first save",
+      "type": "string",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "settings": {
+      "description": "this project's choices, by the setting's name",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+      },
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          }
+        ]
+      }
+    },
+    "source": {
+      "description": "where the line was installed from, which an update compares with",
+      "$ref": "#/$defs/LineSource"
+    }
+  },
+  "additionalProperties": false,
+  "title": "Faboo line settings",
+  "description": "What is this project's own of a line: .faboo/lines/<name>/settings.yml",
+  "$defs": {
+    "LineSource": {
+      "type": "object",
+      "properties": {
+        "address": {
+          "type": "string",
+          "pattern": "^https:\\/\\/",
+          "description": "the line's folder where it was read, at a fixed commit"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[^\\s@\\p{Cc}\\p{Cf}]+$",
+          "description": "the version its card declared there"
+        }
+      },
+      "required": [
+        "address",
+        "version"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

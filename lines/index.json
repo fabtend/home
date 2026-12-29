@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "lines": [
+    {
+      "name": "weekly-video",
+      "title": "Make a weekly video",
+      "version": "1.0.0",
+      "summary": "Turns one idea into a short video. Your agent writes the script and makes the voice-over, you edit the video, and you approve it.",
+      "needs": [
+        "A video editor",
+        "A text-to-speech tool"
+      ],
+      "author": "Faboo",
+      "tags": [
+        "content",
+        "video"
+      ],
+      "steps": [
+        {
+          "title": "Write the script",
+          "kind": "step"
+        },
+        {
+          "title": "Record the voice-over",
+          "kind": "step"
+        },
+        {
+          "title": "Edit the video",
+          "kind": "step"
+        },
+        {
+          "title": "Your approval",
+          "kind": "decision"
+        },
+        {
+          "title": "Needs attention",
+          "kind": "decision"
+        }
+      ]
+    }
+  ]
+}

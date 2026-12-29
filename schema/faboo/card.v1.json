@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.faboo.dev/card.v1.json",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\r\\n]*$",
+      "description": "what people see the line called, one line of at most 80 characters"
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[^\\s@\\p{Cc}\\p{Cf}]+$",
+      "description": "the line's version, which its author raises with each change, such as 1.2.0"
+    },
+    "summary": {
+      "description": "what the line makes and for whom, at most 1,000 characters",
+      "type": "string",
+      "minLength": 1
+    },
+    "needs": {
+      "description": "the tools and accounts it needs, such as a calendar",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*$"
+      }
+    },
+    "author": {
+      "description": "who wrote it, one line of at most 80 characters",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\r\\n]*$"
+    },
+    "tags": {
+      "description": "words to find it by",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^[^\\r\\n]*$"
+      }
+    },
+    "settings": {
+      "description": "what a project may choose, each with a default",
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/Setting"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "version"
+  ],
+  "additionalProperties": false,
+  "title": "Faboo line card",
+  "description": "What a line's author says of it: .faboo/lines/<name>/card.yml",
+  "$defs": {
+    "Setting": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*$",
+          "description": "what the setting is called, one line of at most 80 characters"
+        },
+        "about": {
+          "description": "what it changes, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        },
+        "default": {
+          "description": "its value until the project chooses another: text, a number, or true or false",
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ]
+        }
+      },
+      "required": [
+        "title",
+        "default"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

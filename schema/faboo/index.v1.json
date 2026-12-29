@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.faboo.dev/index.v1.json",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "number",
+      "const": 1
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/IndexedLine"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "lines"
+  ],
+  "additionalProperties": false,
+  "title": "Faboo catalogue index",
+  "description": "The cards of a catalogue's lines: lines/index.json",
+  "$defs": {
+    "IndexedLine": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,62}$",
+          "description": "the line's name, and its folder's under lines/"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*$",
+          "description": "what people see the line called, one line of at most 80 characters"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[^\\s@\\p{Cc}\\p{Cf}]+$",
+          "description": "the line's version, which its author raises with each change, such as 1.2.0"
+        },
+        "summary": {
+          "description": "what the line makes and for whom, at most 1,000 characters",
+          "type": "string",
+          "minLength": 1
+        },
+        "needs": {
+          "description": "the tools and accounts it needs, such as a calendar",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*$"
+          }
+        },
+        "author": {
+          "description": "who wrote it, one line of at most 80 characters",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[^\\r\\n]*$"
+        },
+        "tags": {
+          "description": "words to find it by",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^\\r\\n]*$"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^[^\\r\\n]*$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "step",
+                  "decision",
+                  "line"
+                ]
+              }
+            },
+            "required": [
+              "title",
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "description": "its states but the ends, in line.yml's order: `step` somebody works, `line` starts another line, `decision` waits for an answer"
+        }
+      },
+      "required": [
+        "name",
+        "title",
+        "version",
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
