@@ -66,7 +66,7 @@ states:
   draft: { title: Draft, run: me, on: { failed: stuck, done: [{ to: wait }] } }
   stuck: { title: Needs attention, on: { retry: { to: draft, by: [owner] }, stop: { to: dropped, by: [owner] } } }
   review: { title: Approve, on: { changes: { to: draft, by: [owner] }, approve: { to: child, by: [owner] } } }
-  wait: { title: Wait a day, until: 1d, on: { due: review } }
+  wait: { title: Wait for Monday, until: '2027-01-04T09:00:00Z', on: { due: review } }
   child: { title: Send it, starts: { pipeline: send }, on: { done: over, failed: stuck } }
   over: { end: succeeded }
   dropped: { end: failed }
@@ -75,7 +75,7 @@ states:
   assert.deepEqual(check(root, { write: true }).errors, []);
   assert.deepEqual(JSON.parse(readFileSync(join(root, "lines/index.json"), "utf8")).lines[0].steps, [
     { title: "Draft", kind: "step" },
-    { title: "Wait a day", kind: "step" },
+    { title: "Wait for Monday", kind: "step" },
     { title: "Approve", kind: "decision" },
     { title: "Send it", kind: "line" },
   ]);
