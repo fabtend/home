@@ -1,0 +1,19 @@
+title: Deliver a feature
+version: 1.1.0
+summary: Takes one change to your code from an idea to a pull request. Your agent plans it, you approve the plan, it builds the change with tests, another agent reviews it, and you decide. It never merges.
+needs: [Git, "GitHub, with its gh command"]
+author: Faboo
+tags: [software]
+settings:
+  base:
+    title: Base branch
+    about: The branch the change starts from and goes back into. "default" is the repository's own default branch.
+    default: default
+  checks:
+    title: Checks
+    about: The command that must pass before the pull request. "project" is what the repository's own guides and CI say to run.
+    default: project
+  folder:
+    title: Folder for plans
+    about: Where the plan of each run is kept, in the repository's folder. The line never commits it.
+    default: .faboo/plans

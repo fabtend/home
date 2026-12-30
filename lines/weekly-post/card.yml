@@ -1,0 +1,12 @@
+title: Write a weekly post
+version: 1.0.1
+summary: Turns one topic into a post in your voice. Your agent writes it, another agent checks it, and you approve it. Nothing is published unless you do it.
+needs: [An account where you post]
+author: Faboo
+tags: [content, social]
+settings:
+  channel: { title: Channel, about: Where the post will appear. It decides the form and the usual length., default: LinkedIn }
+  tone: { title: Tone, about: How the post sounds., default: warm and plain }
+  language: { title: Language, about: The language of the post., default: English }
+  words: { title: Longest post in words, about: The post may be shorter., default: 200 }
+  folder: { title: Folder, about: Where the posts are kept., default: posts }

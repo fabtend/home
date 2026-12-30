@@ -1,0 +1,102 @@
+version: 3
+name: feature-delivery
+notes: |
+  One run delivers one change, in one repository, as one pull request. Approving the plan lets your agent push a branch
+  and open that pull request. It never merges: you do. If a step fails, or nobody decides in a week, the run stops at
+  "Needs attention".
+executors:
+  agent: { type: session, title: Your agent }
+start: [{ on: api, note: "Tell your agent what to build, or give it an issue. Start it in the repository's folder." }]
+limits: { visits: 6 }
+states:
+  plan:
+    title: Plan the change
+    about: What will be different, how it is built, how it is tested, and what is left out.
+    run: agent
+    check: { file: "The plan is saved, and says how each result will be tested." }
+    on:
+      done: { to: plan-approval, note: The plan is ready. You decide before anything is built. }
+      failed: { to: stuck, note: There is no plan. }
+  plan-approval:
+    title: Approve the plan
+    about: Read what will change. Your approval also lets the agent push a branch and open one pull request.
+    timeout: 7d
+    on:
+      approve: { to: build, by: [owner], note: "The change is built, checked and reviewed, and its pull request is opened." }
+      changes: { to: plan, by: [owner], note: Say what to change in the plan. }
+      drop: { to: dropped, by: [owner], note: End the run. Nothing is built. }
+      timeout: { to: stuck, note: Nobody decided in a week. The plan is kept. }
+  build:
+    title: Build it
+    about: The change as commits on a branch of its own, each with its tests.
+    run: agent
+    check: { review: "Each result in the plan has a test that failed before the change and passes now." }
+    on:
+      done: { to: checks, note: The change is built. The project's checks run next. }
+      failed: { to: stuck, note: The change couldn't be built. The branch is kept. }
+  checks:
+    title: Run the checks
+    about: Everything the project asks of a change, such as its tests, types and style.
+    run: agent
+    check: { command: "The checks in the settings pass on the branch's last commit." }
+    on:
+      done: { to: review, note: The checks pass. Another agent reviews the change. }
+      failed: { to: stuck, note: A check doesn't pass. The branch is kept. }
+  review:
+    title: Review the change
+    about: An agent that didn't build it compares the change with the plan, and looks for faults.
+    run: agent
+    check: { review: "The change does what the plan says, and no fault is left open." }
+    outputs:
+      type: object
+      required: [verdict]
+      additionalProperties: false
+      properties:
+        verdict: { enum: [pass, fix, ask], description: "pass, or fix when something must change, or ask when you have to decide" }
+    on:
+      done:
+        - { where: { verdict: pass }, to: pull-request, note: The review found nothing to change. }
+        - { where: { verdict: fix }, to: build, note: The review found something to change. }
+        - { to: stuck, note: The review needs your decision. }
+      failed: { to: stuck, note: The change couldn't be reviewed. The branch is kept. }
+  pull-request:
+    title: Open the pull request
+    about: The branch is pushed, its pull request opened, and the repository's own checks have run on it.
+    run: agent
+    check: { command: "Every check on the pull request passes." }
+    outputs:
+      type: object
+      required: [verdict]
+      additionalProperties: false
+      properties:
+        verdict: { enum: [ready, fix], description: "ready, or fix when a check found a fault in this change" }
+    on:
+      done:
+        - { where: { verdict: fix }, to: build, note: "A check on the pull request found a fault in the change. Its repair is checked and reviewed too." }
+        - { to: decision, note: The pull request is open. You decide. }
+      failed: { to: stuck, note: The pull request couldn't be opened or its checks don't pass. The branch is kept. }
+  decision:
+    title: Your review
+    about: Look at the pull request. Merging it is yours.
+    timeout: 7d
+    on:
+      merged: { to: merged, by: [owner], note: You merged it. The run ends. }
+      ready: { to: ready, by: [owner], note: It is good. It is merged later and the run ends. }
+      changes: { to: build, by: [owner], note: Say what to change. The same pull request is updated. }
+      new-plan: { to: plan, by: [owner], note: This is the wrong change. Go back to the plan. }
+      drop: { to: dropped, by: [owner], note: End the run. The pull request and the branch stay for you to close. }
+      timeout: { to: stuck, note: Nobody decided in a week. The pull request stays open. }
+  stuck:
+    title: Needs attention
+    about: Something stopped the run. Say how it goes on.
+    timeout: 7d
+    on:
+      plan: { to: plan, by: [owner], note: Start again from the plan. }
+      build: { to: build, by: [owner], note: "Go on with the build. Say what to do about what stopped it." }
+      review: { to: review, by: [owner], note: Review the change again as it is. }
+      pull-request: { to: pull-request, by: [owner], note: Go on with the pull request. You accept what is open. }
+      stop: { to: dropped, by: [owner], note: End the run. The branch stays. }
+      timeout: { to: dropped, note: Nobody decided in a week. The run ends and the branch stays. }
+  merged: { end: succeeded, title: Merged }
+  ready: { end: succeeded, title: Ready to merge }
+  dropped: { end: failed, title: Dropped }

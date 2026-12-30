@@ -1,0 +1,84 @@
+version: 3
+name: article
+notes: |
+  One run makes one article, as a file. The line publishes nothing. If a step fails, or nobody decides in a week, the
+  run stops at "Needs attention".
+executors:
+  agent: { type: session, title: Your agent }
+start: [{ on: api, note: "Tell your agent what the article is about." }]
+limits: { visits: 5 }
+states:
+  brief:
+    title: Agree the brief
+    about: The question the article answers, who reads it, and what it has to find out.
+    run: agent
+    check: { file: "The brief is saved, with two to four questions to research." }
+    on:
+      done: { to: research, note: The brief is ready. Its questions are researched. }
+      failed: { to: stuck, note: There is no brief. }
+  research:
+    title: Research it
+    about: An answer to each question, with sources somebody opened. The questions are researched side by side.
+    run: agent
+    check: { review: "Each finding names a source that was opened and says it." }
+    on:
+      done: { to: outline, note: The research is done. The outline is next. }
+      failed: { to: stuck, note: The research couldn't be done. The brief is kept. }
+  outline:
+    title: Make the outline
+    about: The article's main point, and what each section says.
+    run: agent
+    check: { file: "The outline is saved, and each section rests on a finding or is marked as opinion." }
+    on:
+      done: { to: outline-approval, note: The outline is ready. You decide before anything is written. }
+      failed: { to: stuck, note: There is no outline. The research is kept. }
+  outline-approval:
+    title: Approve the outline
+    about: Read the main point and the sections. A change costs little now, and a rewrite later.
+    timeout: 7d
+    on:
+      approve: { to: draft, by: [owner], note: The article is written from this outline. }
+      changes: { to: outline, by: [owner], note: Say what to change in the outline. }
+      more-research: { to: research, by: [owner], note: Say what is still to be found out. }
+      drop: { to: dropped, by: [owner], note: End the run. The notes stay where they are. }
+      timeout: { to: stuck, note: Nobody decided in a week. The outline is kept. }
+  draft:
+    title: Write the article
+    about: The whole article as a file, with its sources.
+    run: agent
+    check: { file: "The article is saved, with its sources, and is about as long as the settings say." }
+    on:
+      done: { to: review, note: The article is written. Other agents check it. }
+      failed: { to: stuck, note: There is no article. The outline is kept. }
+  review:
+    title: Check the article
+    about: Two agents that didn't write it check the facts and how it reads, side by side.
+    run: agent
+    parts: { facts: The facts, reading: How it reads }
+    check: { review: "Every fact is in the source it names, and a new reader can follow the text." }
+    on:
+      done: { to: approval, note: The article is checked. You decide. }
+      failed: { to: approval, note: "The article couldn't be checked. You see it, and why." }
+  approval:
+    title: Your approval
+    about: Read the article and what the checks found.
+    timeout: 7d
+    on:
+      approve: { to: ready, by: [owner], note: The article is finished. Publishing it is yours. }
+      changes: { to: draft, by: [owner], note: Say what to change in the text. }
+      new-outline: { to: outline, by: [owner], note: The text can't be saved by edits. Go back to the outline. }
+      drop: { to: dropped, by: [owner], note: End the run. The files stay where they are. }
+      timeout: { to: stuck, note: Nobody decided in a week. The article is kept. }
+  stuck:
+    title: Needs attention
+    about: Something stopped the run. Say how it goes on.
+    timeout: 7d
+    on:
+      brief: { to: brief, by: [owner], note: Start again from the brief. }
+      research: { to: research, by: [owner], note: Go on from the research. }
+      outline: { to: outline, by: [owner], note: Go on from the outline. }
+      draft: { to: draft, by: [owner], note: Go on from the text. }
+      stop: { to: dropped, by: [owner], note: End the run. The files stay where they are. }
+      timeout: { to: dropped, note: Nobody decided in a week. The run ends and the files stay. }
+  ready: { end: succeeded, title: Ready to publish }
+  dropped: { end: failed, title: Dropped }
