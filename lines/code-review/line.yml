@@ -1,0 +1,68 @@
+version: 3
+name: code-review
+notes: |
+  One run reviews one change, and changes no code. Findings go to the pull request only when you say "post", as comments
+  from your own account. If a step fails, or nobody decides in a week, the run stops at "Needs attention".
+executors:
+  agent: { type: session, title: Your agent }
+start: [{ on: api, note: "Give your agent a pull request's link, or name a branch. Start it in the repository's folder." }]
+limits: { visits: 5 }
+states:
+  scope:
+    title: Read the change
+    about: What the change is meant to do, which commits it is made of, and which rules of the project it must keep.
+    run: agent
+    check: { file: "The report is begun, with the two commits to compare and what the change is for." }
+    on:
+      done: { to: review, note: The change is understood. Four reviewers read it. }
+      failed: { to: stuck, note: The change couldn't be read. }
+  review:
+    title: Review it from four sides
+    about: Four agents read the same change side by side, each looking for one kind of fault.
+    run: agent
+    parts:
+      correctness: Does it work
+      security: Is it safe
+      tests: Is it tested
+      simplicity: Is it as simple as it can be
+    check: { review: "Each finding names a file and a line, and says what goes wrong and when." }
+    on:
+      done: { to: confirm, note: The findings are collected. Each is put to the test. }
+      failed: { to: stuck, note: The review couldn't be finished. The report is kept. }
+  confirm:
+    title: Try to prove each finding wrong
+    about: An agent that didn't report the findings checks them against the code. Those that fall are taken out.
+    run: agent
+    check: { review: "Each finding that is left was looked for in the code by somebody who didn't report it." }
+    on:
+      done: { to: decision, note: The report is ready. You decide. }
+      failed: { to: decision, note: The findings couldn't all be confirmed. The report says which. }
+  decision:
+    title: Decide on the findings
+    about: Read the findings that hold, and say where they go.
+    timeout: 7d
+    on:
+      keep: { to: finished, by: [owner], note: The report stays with you. Nothing is posted. }
+      post: { to: post, by: [owner], note: "The findings are posted on the pull request, from your account." }
+      again: { to: review, by: [owner], note: Say what to look at again. }
+      drop: { to: dropped, by: [owner], note: End the run. Nothing is posted. }
+      timeout: { to: stuck, note: Nobody decided in a week. Nothing is posted. }
+  post:
+    title: Post the findings
+    about: One review on the pull request, with a comment for each finding you chose.
+    run: agent
+    check: { command: "The review is on the pull request, once, with every finding you chose." }
+    on:
+      done: { to: finished, note: The findings are on the pull request. }
+      failed: { to: stuck, note: The findings couldn't be posted. The report is kept. }
+  stuck:
+    title: Needs attention
+    about: Something stopped the run. Say how it goes on.
+    timeout: 7d
+    on:
+      retry: { to: scope, by: [owner], note: Start again from the change as it is now. }
+      decide: { to: decision, by: [owner], note: Go to your decision with the report as it is. }
+      stop: { to: dropped, by: [owner], note: End the run. The report stays. }
+      timeout: { to: dropped, note: Nobody decided in a week. The run ends and the report stays. }
+  finished: { end: succeeded, title: Reviewed }
+  dropped: { end: failed, title: Dropped }

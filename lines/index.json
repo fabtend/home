@@ -2,6 +2,183 @@
   "version": 1,
   "lines": [
     {
+      "name": "article",
+      "title": "Write an article",
+      "version": "1.0.0",
+      "summary": "Turns one question into an article with sources. Your agent researches it, you approve the outline before anything is written, other agents check the text, and you approve it.",
+      "needs": [
+        "Web search"
+      ],
+      "author": "Faboo",
+      "tags": [
+        "content",
+        "writing"
+      ],
+      "steps": [
+        {
+          "title": "Agree the brief",
+          "kind": "step"
+        },
+        {
+          "title": "Research it",
+          "kind": "step"
+        },
+        {
+          "title": "Make the outline",
+          "kind": "step"
+        },
+        {
+          "title": "Approve the outline",
+          "kind": "decision"
+        },
+        {
+          "title": "Write the article",
+          "kind": "step"
+        },
+        {
+          "title": "Check the article",
+          "kind": "step"
+        },
+        {
+          "title": "Your approval",
+          "kind": "decision"
+        },
+        {
+          "title": "Needs attention",
+          "kind": "decision"
+        }
+      ]
+    },
+    {
+      "name": "code-review",
+      "title": "Review a code change",
+      "version": "1.0.0",
+      "summary": "Reviews a pull request or a branch from four sides at once, then tries to prove each finding wrong, so that you read only what holds. Nothing is posted unless you say so.",
+      "needs": [
+        "Git",
+        "GitHub, with its gh command, to review a pull request"
+      ],
+      "author": "Faboo",
+      "tags": [
+        "software",
+        "review"
+      ],
+      "steps": [
+        {
+          "title": "Read the change",
+          "kind": "step"
+        },
+        {
+          "title": "Review it from four sides",
+          "kind": "step"
+        },
+        {
+          "title": "Try to prove each finding wrong",
+          "kind": "step"
+        },
+        {
+          "title": "Decide on the findings",
+          "kind": "decision"
+        },
+        {
+          "title": "Post the findings",
+          "kind": "step"
+        },
+        {
+          "title": "Needs attention",
+          "kind": "decision"
+        }
+      ]
+    },
+    {
+      "name": "feature-delivery",
+      "title": "Deliver a feature",
+      "version": "1.0.0",
+      "summary": "Takes one change to your code from an idea to a pull request. Your agent plans it, you approve the plan, it builds the change with tests, another agent reviews it, and you decide. It never merges.",
+      "needs": [
+        "Git",
+        "GitHub, with its gh command"
+      ],
+      "author": "Faboo",
+      "tags": [
+        "software"
+      ],
+      "steps": [
+        {
+          "title": "Plan the change",
+          "kind": "step"
+        },
+        {
+          "title": "Approve the plan",
+          "kind": "decision"
+        },
+        {
+          "title": "Build it",
+          "kind": "step"
+        },
+        {
+          "title": "Run the checks",
+          "kind": "step"
+        },
+        {
+          "title": "Review the change",
+          "kind": "step"
+        },
+        {
+          "title": "Open the pull request",
+          "kind": "step"
+        },
+        {
+          "title": "Your review",
+          "kind": "decision"
+        },
+        {
+          "title": "Needs attention",
+          "kind": "decision"
+        }
+      ]
+    },
+    {
+      "name": "weekly-post",
+      "title": "Write a weekly post",
+      "version": "1.0.0",
+      "summary": "Turns one topic into a post in your voice. Your agent writes it, another agent checks it, and you approve it. Nothing is published unless you do it.",
+      "needs": [
+        "An account where you post"
+      ],
+      "author": "Faboo",
+      "tags": [
+        "content",
+        "social"
+      ],
+      "steps": [
+        {
+          "title": "Choose the topic",
+          "kind": "step"
+        },
+        {
+          "title": "Write the post",
+          "kind": "step"
+        },
+        {
+          "title": "Check the post",
+          "kind": "step"
+        },
+        {
+          "title": "Your approval",
+          "kind": "decision"
+        },
+        {
+          "title": "Publish it",
+          "kind": "step"
+        },
+        {
+          "title": "Needs attention",
+          "kind": "decision"
+        }
+      ]
+    },
+    {
       "name": "weekly-video",
       "title": "Make a weekly video",
       "version": "1.0.0",
