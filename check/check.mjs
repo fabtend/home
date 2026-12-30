@@ -75,7 +75,39 @@ function limits(card, problem) {
   }
 }
 
-const kindOf = (state) => (state.run !== undefined ? "step" : state.starts !== undefined ? "line" : "decision");
+const kindOf = (state) =>
+  state.starts !== undefined ? "line" : state.run !== undefined || state.until !== undefined ? "step" : "decision";
+
+// Where a state leads, in the file's order.
+const leadsTo = (state) =>
+  Object.values(state?.on ?? {})
+    .flat()
+    .map((branch) => (typeof branch === "string" ? branch : branch.to));
+
+// The steps a run usually takes, as Faboo draws and counts them: from the first state, each time the first branch that
+// can still reach a successful end without coming back, or failing that the first that leads somewhere new. What a run
+// takes only when something goes wrong isn't among them.
+function usualWay(states) {
+  const passed = new Set();
+  const succeeds = (name) => {
+    const seen = new Set([...passed, name]);
+    const queue = [name];
+    for (let at = queue.pop(); at !== undefined; at = queue.pop()) {
+      if (states[at]?.end === "succeeded") return true;
+      for (const to of leadsTo(states[at])) {
+        if (!seen.has(to)) queue.push(to);
+        seen.add(to);
+      }
+    }
+    return false;
+  };
+  for (let name = Object.keys(states)[0]; name !== undefined; ) {
+    passed.add(name);
+    const onward = leadsTo(states[name]).filter((to) => !passed.has(to) && Object.hasOwn(states, to));
+    name = onward.find(succeeds) ?? onward[0];
+  }
+  return [...passed];
+}
 
 function checkLine(folder, name) {
   const errors = [];
@@ -127,9 +159,9 @@ function checkLine(folder, name) {
       warnings.push(`lines/${name}/skills/${skill}: there is no SKILL.md`);
   if (errors.length > 0 || line === undefined || card === undefined) return { errors, warnings, entry: undefined };
   const { title, version, summary, needs, author, tags } = card;
-  const steps = Object.entries(line.states)
-    .filter(([, state]) => state.end === undefined)
-    .map(([state, value]) => ({ title: value.title ?? state, kind: kindOf(value) }));
+  const steps = usualWay(line.states)
+    .filter((state) => line.states[state].end === undefined)
+    .map((state) => ({ title: line.states[state].title ?? state, kind: kindOf(line.states[state]) }));
   return { errors, warnings, entry: { name, title, version, summary, needs, author, tags, steps } };
 }
 
