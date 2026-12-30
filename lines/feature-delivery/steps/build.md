@@ -14,6 +14,6 @@ Do what the plan says and no more. If the plan turns out wrong in a small way, d
 
 Never weaken, skip or delete a test to make it pass. Never commit a secret.
 
-**In a later round,** change what the review or the person asked for, as new commits. What came before is reviewed already.
+**In a later round,** change what the review, a check on the pull request or the person asked for, as new commits. What came before is reviewed already.
 
 The step's result is the branch's name with its last commit.

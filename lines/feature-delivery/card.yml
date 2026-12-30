@@ -1,5 +1,5 @@
 title: Deliver a feature
-version: 1.0.0
+version: 1.1.0
 summary: Takes one change to your code from an idea to a pull request. Your agent plans it, you approve the plan, it builds the change with tests, another agent reviews it, and you decide. It never merges.
 needs: [Git, "GitHub, with its gh command"]
 author: Faboo
@@ -15,5 +15,5 @@ settings:
     default: project
   folder:
     title: Folder for plans
-    about: Where the plan of each run is kept, in the repository's folder. It isn't committed with the change.
+    about: Where the plan of each run is kept, in the repository's folder. The line never commits it.
     default: .faboo/plans

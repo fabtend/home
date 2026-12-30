@@ -7,7 +7,7 @@ One run takes one change from an idea to a pull request.
 3. **It builds the change** on a branch of its own, tests first.
 4. **It runs your project's checks.**
 5. **Another agent reviews the change** against the plan. What it finds goes back to the build.
-6. **Your agent opens the pull request,** and waits for the repository's own checks.
+6. **Your agent opens the pull request,** and waits for the repository's own checks. If one finds a fault in the change, the repair goes through steps 3 to 5 again before you see it.
 7. **You decide:** merged, ready to merge later, changes, a new plan, or drop.
 
 Your agent never merges, pushes to the base branch or force-pushes.

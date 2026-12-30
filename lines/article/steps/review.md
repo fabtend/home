@@ -8,4 +8,6 @@ Two sub-agents that didn't write it, side by side. Tell each to look for what is
 
 Correct in the file what has one clear answer: a wrong figure, a broken link, a claim to soften to what its source says, an unclear sentence. Leave a matter of judgement for the person, and say what it is.
 
+Then give each corrected sentence back to the sub-agent that found the fault, once, to say whether it is right now. A sentence you add yourself is checked the same way. If something is still wrong after that, leave it for the person.
+
 The check has passed when no claim is left without a source that says it. The step's result is the article's path. Put in the check's note what was corrected and what is left for the person.

@@ -64,8 +64,16 @@ states:
     about: The branch is pushed, its pull request opened, and the repository's own checks have run on it.
     run: agent
     check: { command: "Every check on the pull request passes." }
+    outputs:
+      type: object
+      required: [verdict]
+      additionalProperties: false
+      properties:
+        verdict: { enum: [ready, fix], description: "ready, or fix when a check found a fault in this change" }
     on:
-      done: { to: decision, note: The pull request is open. You decide. }
+      done:
+        - { where: { verdict: fix }, to: build, note: "A check on the pull request found a fault in the change. Its repair is checked and reviewed too." }
+        - { to: decision, note: The pull request is open. You decide. }
       failed: { to: stuck, note: The pull request couldn't be opened or its checks don't pass. The branch is kept. }
   decision:
     title: Your review
