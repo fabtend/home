@@ -57,6 +57,30 @@ test("a good line passes, and the index holds its card and steps", () => {
   });
 });
 
+test("the index holds the steps a run usually takes, in their order, and not where it goes when one fails", () => {
+  const line = `version: 3
+name: note
+executors: { me: { type: session } }
+start: [{ on: api }]
+states:
+  draft: { title: Draft, run: me, on: { failed: stuck, done: [{ to: wait }] } }
+  stuck: { title: Needs attention, on: { retry: { to: draft, by: [owner] }, stop: { to: dropped, by: [owner] } } }
+  review: { title: Approve, on: { changes: { to: draft, by: [owner] }, approve: { to: child, by: [owner] } } }
+  wait: { title: Wait a day, until: 1d, on: { due: review } }
+  child: { title: Send it, starts: { pipeline: send }, on: { done: over, failed: stuck } }
+  over: { end: succeeded }
+  dropped: { end: failed }
+`;
+  const root = catalogue({ ...GOOD, "line.yml": line });
+  assert.deepEqual(check(root, { write: true }).errors, []);
+  assert.deepEqual(JSON.parse(readFileSync(join(root, "lines/index.json"), "utf8")).lines[0].steps, [
+    { title: "Draft", kind: "step" },
+    { title: "Wait a day", kind: "step" },
+    { title: "Approve", kind: "decision" },
+    { title: "Send it", kind: "line" },
+  ]);
+});
+
 test("a changed card makes the index old", () => {
   const root = catalogue(GOOD);
   check(root, { write: true });

@@ -42,10 +42,6 @@
         {
           "title": "Your approval",
           "kind": "decision"
-        },
-        {
-          "title": "Needs attention",
-          "kind": "decision"
         }
       ]
     },
@@ -78,14 +74,6 @@
         },
         {
           "title": "Decide on the findings",
-          "kind": "decision"
-        },
-        {
-          "title": "Post the findings",
-          "kind": "step"
-        },
-        {
-          "title": "Needs attention",
           "kind": "decision"
         }
       ]
@@ -131,10 +119,6 @@
         {
           "title": "Your review",
           "kind": "decision"
-        },
-        {
-          "title": "Needs attention",
-          "kind": "decision"
         }
       ]
     },
@@ -171,10 +155,6 @@
         {
           "title": "Publish it",
           "kind": "step"
-        },
-        {
-          "title": "Needs attention",
-          "kind": "decision"
         }
       ]
     },
@@ -207,10 +187,6 @@
         },
         {
           "title": "Your approval",
-          "kind": "decision"
-        },
-        {
-          "title": "Needs attention",
           "kind": "decision"
         }
       ]
