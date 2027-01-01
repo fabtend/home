@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://schema.fab0.dev/envelope.v7.json",
+  "$id": "https://schema.faboo.dev/envelope.v1.json",
   "type": "object",
   "properties": {
-    "fab0": {
+    "faboo": {
       "type": "number",
-      "const": 7
+      "const": 1
     },
     "run": {
       "type": "object",
@@ -380,7 +380,7 @@
             },
             "actor": {
               "type": "string",
-              "description": "who sent it: person:<member>, attempt:<id>, fab0, source:<name>, key:<id> …"
+              "description": "who sent it: person:<member>, attempt:<id>, faboo, source:<name>, key:<id> …"
             },
             "channel": {
               "description": "where a decision came from",
@@ -1080,7 +1080,7 @@
     }
   },
   "required": [
-    "fab0",
+    "faboo",
     "run",
     "state",
     "attempt",
@@ -1097,7 +1097,7 @@
     "api"
   ],
   "additionalProperties": false,
-  "title": "fab0 envelope",
+  "title": "Faboo envelope",
   "description": "What a step's worker reads with its step id (I.4)",
   "$defs": {
     "Json": {
@@ -1169,7 +1169,7 @@
         }
       },
       "additionalProperties": false,
-      "description": "the workers the step names, which fab0 treats as opaque names"
+      "description": "the workers the step names, which Faboo treats as opaque names"
     },
     "Rights": {
       "type": "string",

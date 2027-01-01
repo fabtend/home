@@ -29,6 +29,12 @@
         ]
       }
     },
+    "build": {
+      "description": "counts this project's own changes to the version in card.yml: 2 after the first. Left out, it is 1, the version as it came. A chosen setting is no such change",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    },
     "source": {
       "description": "where the line was installed from, which an update compares with",
       "$ref": "#/$defs/LineSource"

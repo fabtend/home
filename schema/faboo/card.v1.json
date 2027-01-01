@@ -13,7 +13,7 @@
       "type": "string",
       "maxLength": 64,
       "pattern": "^[^\\s@\\p{Cc}\\p{Cf}]+$",
-      "description": "the line's version, which its author raises with each change, such as 1.2.0"
+      "description": "the line's version, such as 1.2.0, which its author raises for each new one they put out"
     },
     "summary": {
       "description": "what the line makes and for whom, at most 1,000 characters",
