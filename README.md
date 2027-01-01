@@ -8,7 +8,7 @@ The public home of fab0, which is becoming Faboo: ready-made lines, and the publ
 | [`CATALOGUE.md`](CATALOGUE.md) | how to make a catalogue of your own |
 | [`check/`](check) | the check of a catalogue, which any repository can run as a GitHub Action |
 | [`schema/faboo/`](schema/faboo) | the JSON Schemas of a line's files, the project file and a catalogue's index |
-| [`schema/`](schema) | the other JSON Schemas (`pipeline.v3.json`, `project.v3.json`, `envelope.v7.json`, `openapi.json`) and `_headers`, served at `https://schema.fab0.dev/` |
+| [`schema/`](schema) | `openapi.json`, the description of the HTTP API, and `_headers`, served at `https://schema.fab0.dev/` |
 
 ## Install a line
 
