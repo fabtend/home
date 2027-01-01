@@ -1,0 +1,15 @@
+title: Make a weekly video
+version: 1.0.0
+summary: Turns one idea into a short video. Your agent writes the script and makes the voice-over, you edit the video, and you approve it.
+needs: [A video editor, A text-to-speech tool]
+author: Faboo
+tags: [content, video]
+settings:
+  seconds: { title: Length in seconds, about: How long the voice-over takes when read aloud., default: 60 }
+  tone: { title: Tone, about: How the script sounds., default: warm and plain }
+  language: { title: Language, about: The language of the script and the voice-over., default: English }
+  voice:
+    title: Voice
+    about: The tool that reads the script aloud. "say" is built into macOS and costs nothing.
+    default: say
+  folder: { title: Folder, about: Where the files of each video are kept., default: videos }

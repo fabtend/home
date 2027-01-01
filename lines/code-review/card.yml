@@ -1,0 +1,19 @@
+title: Review a code change
+version: 1.0.1
+summary: Reviews a pull request or a branch from four sides at once, then tries to prove each finding wrong, so that you read only what holds. Nothing is posted unless you say so.
+needs: [Git, "GitHub, with its gh command, to review a pull request"]
+author: Faboo
+tags: [software, review]
+settings:
+  focus:
+    title: Focus
+    about: What to look at most closely, such as "the database changes". "everything" gives each side the same weight.
+    default: everything
+  lowest:
+    title: Lowest severity
+    about: The least serious finding to show, high, medium or low.
+    default: medium
+  folder:
+    title: Folder for reports
+    about: Where the report of each run is kept, in the repository's folder. The line never commits it.
+    default: .faboo/reviews

@@ -1,0 +1,12 @@
+title: Write an article
+version: 1.0.1
+summary: Turns one question into an article with sources. Your agent researches it, you approve the outline before anything is written, other agents check the text, and you approve it.
+needs: [Web search]
+author: Faboo
+tags: [content, writing]
+settings:
+  reader: { title: Reader, about: Who the article is for., default: a curious person who is new to the subject }
+  tone: { title: Tone, about: How the article sounds., default: clear and direct }
+  language: { title: Language, about: The language of the article., default: English }
+  words: { title: Length in words, about: The article may differ from it by a fifth., default: 900 }
+  folder: { title: Folder, about: Where each article and its notes are kept., default: articles }

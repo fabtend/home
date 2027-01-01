@@ -1,0 +1,68 @@
+version: 3
+name: weekly-post
+notes: |
+  One run makes one post, for one channel. Your agent never publishes: you do, or you keep the post for later. If a
+  step fails, or nobody decides in a week, the run stops at "Needs attention".
+executors:
+  agent: { type: session, title: Your agent }
+  author: { type: manual, by: [owner], title: You }
+start: [{ on: api, note: "Tell your agent what the post is about, or let it suggest a topic." }]
+limits: { visits: 5 }
+states:
+  topic:
+    title: Choose the topic
+    about: One sentence that says what the post claims, and who it is for.
+    run: agent
+    on:
+      done: { to: draft, note: The topic is chosen. The post is written next. }
+      failed: { to: stuck, note: There is no topic. }
+  draft:
+    title: Write the post
+    about: The whole post as a file, ready to publish.
+    run: agent
+    check: { file: "The post is saved, and is no longer than the settings allow." }
+    on:
+      done: { to: review, note: The post is written. Another agent checks it. }
+      failed: { to: stuck, note: There is no post. The topic is kept. }
+  review:
+    title: Check the post
+    about: An agent that didn't write the post checks its facts, its opening and its length, and looks for anything private.
+    run: agent
+    check: { review: "Every fact has a source or comes from you, and nothing private is in the post." }
+    on:
+      done: { to: approval, note: The post is checked. You decide. }
+      failed: { to: approval, note: "The post couldn't be checked. You see it, and why." }
+  approval:
+    title: Your approval
+    about: Read the post and what the check found.
+    timeout: 7d
+    on:
+      publish: { to: publish, by: [owner], note: The post is good. You publish it now. }
+      keep: { to: ready, by: [owner], note: The post is good. It is kept for later and the run ends. }
+      changes: { to: draft, by: [owner], note: Say what to change. The topic stands. }
+      new-topic: { to: topic, by: [owner], note: Start again from the topic. }
+      drop: { to: dropped, by: [owner], note: End the run. The file stays where it is. }
+      timeout: { to: stuck, note: Nobody decided in a week. The post is kept. }
+  publish:
+    title: Publish it
+    about: You publish the post on your channel, and give its link.
+    run: author
+    check: { person: "The post is live, and its link opens." }
+    timeout: 7d
+    on:
+      done: { to: published, note: The post is live. Its link is kept with the run. }
+      failed: { to: stuck, note: The post wasn't published. The file is kept. }
+      timeout: { to: stuck, note: Nobody published the post in a week. The file is kept. }
+  stuck:
+    title: Needs attention
+    about: Something stopped the run. Say how it goes on.
+    timeout: 7d
+    on:
+      retry: { to: draft, by: [owner], note: Write the post again. }
+      new-topic: { to: topic, by: [owner], note: Start again from the topic. }
+      keep: { to: ready, by: [owner], note: The post is good as it is. The run ends. }
+      stop: { to: dropped, by: [owner], note: End the run. The files stay where they are. }
+      timeout: { to: dropped, note: Nobody decided in a week. The run ends and the files stay. }
+  published: { end: succeeded, title: Published }
+  ready: { end: succeeded, title: Ready to publish }
+  dropped: { end: failed, title: Dropped }

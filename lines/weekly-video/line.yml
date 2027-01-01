@@ -1,0 +1,56 @@
+version: 3
+name: weekly-video
+notes: |
+  One run makes one video. Your agent writes the script and makes the voice-over; you edit the video by hand and
+  approve it. If a step fails, or nobody decides in a week, the run stops at "Needs attention".
+executors:
+  agent: { type: session, title: Your agent }
+  editor: { type: manual, by: [owner], title: You }
+start: [{ on: api, note: "Tell your agent what the video is about." }]
+limits: { visits: 5 }
+states:
+  script:
+    title: Write the script
+    about: A voice-over script of plain sentences, as it will be read aloud.
+    run: agent
+    check: { review: "Read aloud, the script fits the length in the settings and says one thing." }
+    on:
+      done: { to: voice, note: The script is ready to be read aloud. }
+      failed: { to: stuck, note: There is no script. }
+  voice:
+    title: Record the voice-over
+    about: The script as a sound file, made with the voice in the settings.
+    run: agent
+    check: { file: "The sound file plays, and says the whole script." }
+    on:
+      done: { to: edit, note: The voice-over is ready. You edit the video. }
+      failed: { to: stuck, note: There is no voice-over. The script is kept. }
+  edit:
+    title: Edit the video
+    about: You put the voice-over and your pictures together, and save the video as a file.
+    run: editor
+    check: { file: "The video plays from start to end, with its sound." }
+    timeout: 7d
+    on:
+      done: { to: approval, note: The video is ready to be judged. }
+      failed: { to: stuck, note: There is no video. The script and the voice-over are kept. }
+      timeout: { to: stuck, note: Nobody edited the video in a week. The script and the voice-over are kept. }
+  approval:
+    title: Your approval
+    about: Watch the video, and approve it or say what to change.
+    timeout: 7d
+    on:
+      approve: { to: ready, by: [owner], note: The video is ready to publish. }
+      edit-again: { to: edit, by: [owner], note: The script stands. Edit the video again. }
+      rewrite: { to: script, by: [owner], note: Start again from the script. }
+      timeout: { to: stuck, note: Nobody decided in a week. The video is kept. }
+  stuck:
+    title: Needs attention
+    about: Something stopped the run. Say how it goes on.
+    timeout: 7d
+    on:
+      retry: { to: script, by: [owner], note: Start again from the script. }
+      stop: { to: dropped, by: [owner], note: End the run. The files stay where they are. }
+      timeout: { to: dropped, note: Nobody decided in a week. The run ends and the files stay. }
+  ready: { end: succeeded, title: Ready to publish }
+  dropped: { end: failed, title: Dropped }
