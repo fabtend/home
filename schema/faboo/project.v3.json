@@ -95,8 +95,8 @@
     "project"
   ],
   "additionalProperties": false,
-  "title": "fab0 project file",
-  "description": "A fab0 project file: .fab0/fab0.yml",
+  "title": "Faboo project file",
+  "description": "A Faboo project file: .faboo/faboo.yml",
   "$defs": {
     "Store": {
       "oneOf": [
@@ -112,7 +112,7 @@
               "minLength": 1,
               "maxLength": 512,
               "pattern": "^(?:\\.|\\.\\/|(?:\\.\\/)?(?!\\.(?:\\/|$))(?![A-Za-z]:)(?!~)(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+(?:\\/(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+)*\\/?)$",
-              "description": "a folder relative to the project folder; {run}, as one whole folder, once, is each job's id (ADR 0106)"
+              "description": "a folder relative to the project folder; {run}, as one whole folder, once, is each run's id (ADR 0106)"
             },
             "machine": {
               "type": "string",
@@ -156,7 +156,7 @@
               "description": "the bucket"
             },
             "prefix": {
-              "description": "the folder in the bucket fab0's files go under",
+              "description": "the folder in the bucket Faboo's files go under",
               "type": "string",
               "minLength": 1,
               "maxLength": 512,
@@ -241,7 +241,7 @@
                   "pattern": "^(?!(?:.*\\/)?\\.[Gg][Ii][Tt](?:\\/|$))"
                 }
               ],
-              "description": "a folder in the repository, relative to its top; {run}, as one whole folder, once, is each job's id (ADR 0106)"
+              "description": "a folder in the repository, relative to its top; {run}, as one whole folder, once, is each run's id (ADR 0106)"
             },
             "title": {
               "description": "what people see it called, one line of at most 80 characters",

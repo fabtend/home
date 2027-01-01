@@ -29,7 +29,7 @@
       "minLength": 1
     },
     "owner": {
-      "description": "who is asked about the line's jobs: an email or a group; the project's owners by default",
+      "description": "who is asked about the line's runs: an email or a group; the project's owners by default",
       "type": "string",
       "minLength": 1
     },
@@ -61,7 +61,7 @@
       "description": "the line's roles"
     },
     "start": {
-      "description": "how jobs of this line begin; without it, only when another line starts it",
+      "description": "how runs of this line begin; without it, only when another line starts it",
       "type": "array",
       "items": {
         "$ref": "#/$defs/Start"
@@ -96,8 +96,8 @@
     "states"
   ],
   "additionalProperties": false,
-  "title": "fab0 line",
-  "description": "A fab0 line: one file, .fab0/lines/<name>.yml",
+  "title": "Faboo line",
+  "description": "A Faboo line: one file, .faboo/lines/<name>.yml",
   "$defs": {
     "Store": {
       "oneOf": [
@@ -113,7 +113,7 @@
               "minLength": 1,
               "maxLength": 512,
               "pattern": "^(?:\\.|\\.\\/|(?:\\.\\/)?(?!\\.(?:\\/|$))(?![A-Za-z]:)(?!~)(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+(?:\\/(?!\\.\\.(?:\\/|$))[^/\\\\\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+)*\\/?)$",
-              "description": "a folder relative to the project folder; {run}, as one whole folder, once, is each job's id (ADR 0106)"
+              "description": "a folder relative to the project folder; {run}, as one whole folder, once, is each run's id (ADR 0106)"
             },
             "machine": {
               "type": "string",
@@ -157,7 +157,7 @@
               "description": "the bucket"
             },
             "prefix": {
-              "description": "the folder in the bucket fab0's files go under",
+              "description": "the folder in the bucket Faboo's files go under",
               "type": "string",
               "minLength": 1,
               "maxLength": 512,
@@ -242,7 +242,7 @@
                   "pattern": "^(?!(?:.*\\/)?\\.[Gg][Ii][Tt](?:\\/|$))"
                 }
               ],
-              "description": "a folder in the repository, relative to its top; {run}, as one whole folder, once, is each job's id (ADR 0106)"
+              "description": "a folder in the repository, relative to its top; {run}, as one whole folder, once, is each run's id (ADR 0106)"
             },
             "title": {
               "description": "what people see it called, one line of at most 80 characters",
@@ -335,7 +335,7 @@
               "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
             },
             "publishes": {
-              "description": "its steps publish, send or deliver outside fab0: in a practice job a person plays them by hand",
+              "description": "its steps publish, send or deliver outside Faboo: in a practice run a person plays them by hand",
               "type": "boolean",
               "const": true
             }
@@ -390,7 +390,7 @@
               "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
             },
             "publishes": {
-              "description": "its steps publish, send or deliver outside fab0: in a practice job a person plays them by hand",
+              "description": "its steps publish, send or deliver outside Faboo: in a practice run a person plays them by hand",
               "type": "boolean",
               "const": true
             }
@@ -438,7 +438,7 @@
               "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
             },
             "publishes": {
-              "description": "its steps publish, send or deliver outside fab0: in a practice job a person plays them by hand",
+              "description": "its steps publish, send or deliver outside Faboo: in a practice run a person plays them by hand",
               "type": "boolean",
               "const": true
             }
@@ -489,7 +489,7 @@
               "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
             },
             "publishes": {
-              "description": "its steps publish, send or deliver outside fab0: in a practice job a person plays them by hand",
+              "description": "its steps publish, send or deliver outside Faboo: in a practice run a person plays them by hand",
               "type": "boolean",
               "const": true
             }
@@ -518,7 +518,7 @@
               "minLength": 1
             },
             "publishes": {
-              "description": "its steps publish, send or deliver outside fab0: in a practice job a person plays them by hand",
+              "description": "its steps publish, send or deliver outside Faboo: in a practice run a person plays them by hand",
               "type": "boolean",
               "const": true
             }
@@ -602,7 +602,7 @@
           "$ref": "#/$defs/SourceStart"
         }
       ],
-      "description": "how jobs of the line begin"
+      "description": "how runs of the line begin"
     },
     "ApiStart": {
       "type": "object",
@@ -939,19 +939,19 @@
       "type": "object",
       "properties": {
         "children": {
-          "description": "child jobs a job may start over its life; default 20",
+          "description": "child runs a run may start over its life; default 20",
           "type": "integer",
           "minimum": 0,
           "maximum": 9007199254740991
         },
         "depth": {
-          "description": "how deep jobs started from this line may nest; default 2",
+          "description": "how deep runs started from this line may nest; default 2",
           "type": "integer",
           "minimum": 0,
           "maximum": 9007199254740991
         },
         "visits": {
-          "description": "rounds per stage in one job; default 10",
+          "description": "rounds per stage in one run; default 10",
           "type": "integer",
           "minimum": 0,
           "maximum": 9007199254740991
@@ -978,7 +978,7 @@
             "succeeded",
             "failed"
           ],
-          "description": "entering the state ends the job with this status"
+          "description": "entering the state ends the run with this status"
         },
         "title": {
           "description": "what people see it called, one line of at most 80 characters",
@@ -1084,7 +1084,7 @@
           }
         },
         "children": {
-          "description": "the step may start child jobs, of this line only when named",
+          "description": "the step may start child runs, of this line only when named",
           "anyOf": [
             {
               "type": "boolean",
@@ -1098,7 +1098,7 @@
                   "pattern": "^[a-z][a-z0-9-]{0,62}$"
                 },
                 "takes": {
-                  "description": "the deliverables handed down, which the job started reads as parent.<name>",
+                  "description": "the deliverables handed down, which the run started reads as parent.<name>",
                   "type": "array",
                   "items": {
                     "type": "string",
@@ -1106,7 +1106,7 @@
                   }
                 },
                 "input": {
-                  "description": "the input of the job started: scalars, or { ref } read from this job",
+                  "description": "the input of the run started: scalars, or { ref } read from this run",
                   "type": "object",
                   "propertyNames": {
                     "type": "string",
@@ -1122,7 +1122,7 @@
           ]
         },
         "until": {
-          "description": "the job waits in the stage until this time, then receives due; only without run",
+          "description": "the run waits in the stage until this time, then receives due; only without run",
           "anyOf": [
             {
               "type": "string",
@@ -1142,7 +1142,7 @@
           }
         },
         "starts": {
-          "description": "on entry, starts one job of another line and moves on; only without run",
+          "description": "on entry, starts one run of another line and moves on; only without run",
           "type": "object",
           "properties": {
             "pipeline": {
@@ -1151,7 +1151,7 @@
               "description": "a line of the same project"
             },
             "takes": {
-              "description": "the deliverables handed down, which the job started reads as parent.<name>",
+              "description": "the deliverables handed down, which the run started reads as parent.<name>",
               "type": "array",
               "items": {
                 "type": "string",
@@ -1159,7 +1159,7 @@
               }
             },
             "input": {
-              "description": "the input of the job started: scalars, or { ref } read from this job",
+              "description": "the input of the run started: scalars, or { ref } read from this run",
               "type": "object",
               "propertyNames": {
                 "type": "string",
@@ -1225,7 +1225,7 @@
         }
       },
       "additionalProperties": false,
-      "description": "the workers the step names, which fab0 treats as opaque names"
+      "description": "the workers the step names, which Faboo treats as opaque names"
     },
     "Make": {
       "type": "object",
@@ -1330,7 +1330,7 @@
           "additionalProperties": false
         }
       ],
-      "description": "one check whoever works the step makes; its result is recorded as reported, never judged by fab0"
+      "description": "one check whoever works the step makes; its result is recorded as reported, never judged by Faboo"
     },
     "Value": {
       "anyOf": [
@@ -1368,7 +1368,7 @@
         "ref"
       ],
       "additionalProperties": false,
-      "description": "a value read from the job when it enters the state that holds it"
+      "description": "a value read from the run when it enters the state that holds it"
     },
     "Target": {
       "anyOf": [
@@ -1395,7 +1395,7 @@
         "to": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9_-]{0,62}$",
-          "description": "where the job goes"
+          "description": "where the run goes"
         },
         "where": {
           "$ref": "#/$defs/Where"
